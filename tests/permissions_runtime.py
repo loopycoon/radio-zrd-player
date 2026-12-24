@@ -329,7 +329,7 @@ def test_runtime_api_workflow(runtime, monkeypatch, tmp_path):
         _call(http, "POST", "/radio/selection", author, json={"filters":{},"save":"fixture"})
         _call(http, "GET", "/admin/insights", owner)
         forum = _call(http, "GET", "/forum", owner)
-        internal = str(GROUP).removeprefix("-100")
+        internal = -GROUP - 1_000_000_000_000
         _call(http, "PUT", "/forum/settings", owner, json={
             "revision":forum["revision"],"queue_enabled":True,
             "bindings":[{"key":"airing:first","message_link":f"https://t.me/c/{internal}/42/600"}],
