@@ -1,0 +1,50 @@
+.membership {
+  display: grid;
+  grid-template-columns: minmax(0,.93fr) minmax(0,1.12fr);
+  gap: clamp(36px,7vw,96px);
+  align-items: center;
+  max-width: 1030px;
+  margin: clamp(40px,12vh,148px) auto;
+  padding: 0 32px;
+}
+.membership-lead svg { display: block; width: min(100%,320px); color: #8da86a; margin-bottom: 32px }
+.membership-lead h1 { font-size: clamp(2.35rem,4.6vw,3.5rem); margin: 12px 0 18px; text-wrap: balance }
+.membership-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+  padding: clamp(18px,3vw,30px); box-shadow: 0 24px 70px #0002 }
+.membership-panel .row span { font: bold .9rem ui-monospace, monospace; color: var(--accent) }
+.membership-panel ul { padding: 0; list-style: none; margin: 22px 0; border-top: 1px solid var(--border) }
+.membership-row { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; align-items: center; gap: 10px;
+  padding-block: 20px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere }
+.membership-index { color: var(--accent); font: bold .83rem ui-monospace, monospace; display: grid;
+  place-items: center; border: 1px solid #3e4d2b; border-radius: 50%; aspect-ratio: 1; background: #293222 }
+.membership-row p { font-size: .85rem; margin-top: 4px }
+.membership-row .membership-missing { grid-column: 2 / -1; color: var(--text) }
+.membership-link { border-radius: 9px; border: 1px solid #47513c; text-decoration: none; color: var(--accent);
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px;
+  font-size: .9rem; font-weight: 600; gap: 6px }
+a.membership-link:hover { background: #293222; border-color: var(--accent) }
+.membership-panel > p { margin-bottom: 14px; font-size: .92rem }
+.membership-panel .primary { width: 100% }
+.membership-panel[aria-busy=true] .primary svg { animation: membership-spin .9s linear infinite }
+.membership-ok { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 10px;
+  font-size: .9rem; color: var(--accent); background: #24301d }
+@keyframes membership-spin { to { transform: rotate(360deg) } }
+@media (prefers-reduced-motion:reduce) {
+  .membership-panel[aria-busy=true] .primary svg { animation: none }
+}
+@media (max-width:800px) {
+  .membership { max-width: 510px; grid-template-columns: minmax(0,1fr); gap: 22px; padding-inline: 16px;
+    margin: 30px auto }
+  .membership-lead { position: relative }
+  .membership-lead h1 { font-size: clamp(1.95rem,8vw,2.4rem); max-width: 360px; margin: 10px 0 12px }
+  .membership-lead svg { position: absolute; top: -9px; right: 0; width: 24%; opacity: .7; z-index: -1 }
+  .membership-lead p { font-size: .95rem }
+  .membership-panel ul { margin: 16px 0 20px }
+  .membership-panel h2 { font-size: 1.22rem }
+  .membership-row { padding-block: 14px; grid-template-columns: 28px minmax(0,1fr) auto }
+}
+@media (max-width:420px) {
+  .membership-row { grid-template-columns: 30px minmax(0,1fr); gap: 10px 12px }
+  .membership-link { grid-column: 1 / -1 }
+  .membership-row .membership-missing { grid-column: 1 / -1; margin: 0 }
+}

@@ -1,0 +1,22 @@
+# Append ONLY to disposable tests/live_lab.yaml + ai_station_lab.yaml + triple_station_lab.yaml.
+# Start explicitly with 'run --no-deps' after tests.triple_station_lab verify.
+services:
+  station-load:
+    profiles: [probe]
+    image: zrd-p0:local
+    pull_policy: never
+    networks: [live]
+    init: true
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 128m
+    environment:
+      ZRD_LOAD_LAB: zrd-triple-local-only
+    volumes:
+      - ../scripts/station_load.py:/probe.py:ro
+    restart: "no"
+    entrypoint: ["python", "-IB", "/probe.py", "--lab"]
+    command: ["--clients", "8", "--seconds", "30"]

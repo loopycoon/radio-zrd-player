@@ -1,0 +1,5 @@
+services:
+  check:
+    volumes:
+      - ../../tests/test_quality.py:/app/tests/test_quality.py:ro
+    command: ["python", "/app/check_liquid.py", "--quality"]

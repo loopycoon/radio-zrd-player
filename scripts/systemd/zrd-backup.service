@@ -1,0 +1,20 @@
+[Unit]
+Description=RADIO ZRD encrypted PostgreSQL backup
+RequiresMountsFor=/mnt/zrd-backup
+AssertPathIsMountPoint=/mnt/zrd-backup
+
+[Service]
+Type=oneshot
+User=zrd-backup
+Group=zrd-backup
+EnvironmentFile=/etc/zrd/backup.env
+ExecStart=/bin/bash /opt/zrd/scripts/db-backup-cycle.sh /mnt/zrd-backup
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/mnt/zrd-backup
+CapabilityBoundingSet=
+TimeoutStartSec=30min

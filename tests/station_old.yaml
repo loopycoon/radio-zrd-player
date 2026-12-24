@@ -1,0 +1,7 @@
+# Layer after live_lab.yaml. Clone the pinned pre-publication scheduler only in a private test project.
+services:
+  scheduler:
+    command: ["python", "-m", "tests.station_rollout", "old"]
+    volumes:
+      - ../.tmp/air-handoff/live.py:/app/services/radio/live.py:ro
+      - ../.tmp/air-handoff/activation:/run/zrd-reader:ro

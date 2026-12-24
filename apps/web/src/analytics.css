@@ -1,0 +1,43 @@
+.sa { display:grid; gap:16px; padding-block:26px 60px; overflow-wrap:anywhere; grid-template-columns:minmax(0,1fr) }
+.sa :is(p,h1,h2,dl,dd) { margin:0 }
+.sa h1 { font-size:clamp(32px,5vw,54px); letter-spacing:-.045em }
+.sa h2,.sa summary { font-size:18px; font-weight:740; letter-spacing:-.025em }
+.sa p,.sa small,.sa label,.sa dt { color:var(--muted); line-height:1.45; font:inherit; font-size:14px; letter-spacing:normal }
+.sa p { line-height:1.55 }
+.sa :is(a,button),.sa-link { text-decoration:none; display:inline-flex; align-items:center; justify-content:center;
+    gap:6px; min-height:42px; padding:6px 9px; color:var(--accent) }
+.sa [role=alert] { color:var(--error) }
+.sa-card { padding:clamp(12px,2vw,18px); min-width:0; border:1px solid var(--border); background:var(--surface); border-radius:18px }
+.sa-card>*+* { margin-top:14px!important }
+.sa-row,.sa-figure { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px }
+.sa-row>label { flex:1 1 120px; display:grid; gap:6px; min-width:0 }
+.sa-row .sa-check { display:flex; align-items:center; gap:10px }
+.sa-row :is(select,input[type=date]) { display:block; padding:8px; min-width:0; min-height:44px; width:100%; max-width:100%; border-radius:10px; background:var(--raised); color:var(--text); border:1px solid var(--border); font-size:15px }
+.sa-row>select { width:auto; flex:0 1 auto }
+.sa-pair { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr)) }
+.sa-stations { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)) }
+.sa-stations strong { font-size:14px; color:var(--accent); display:inline-flex; align-items:center; gap:5px }
+.sa-stations dd { font-size:14px }
+.sa-stations dl>div:last-child { border:0; grid-template-columns:minmax(0,1fr) }
+.sa-stations dl>div:last-child dd { text-align:left }
+.sa-stations .sa-card { border-top:2px solid var(--accent) }
+.sa .sa-figure strong { font-size:30px; color:var(--text); font-variant-numeric:tabular-nums }
+.sa-bars { width:100%; position:relative; height:144px }
+.sa-bars:focus-within { outline:1px solid var(--accent) }
+.sa-bars :is(svg,input) { position:absolute; inset:0; height:100%; width:100%; margin:0; padding:0 }
+.sa-bars input { opacity:0; cursor:crosshair; touch-action:pan-y }
+.sa output { font-size:13px; color:var(--accent); font-variant-numeric:tabular-nums }
+.sa [data-direction="1"] { color:var(--accent) }
+.sa [data-direction="-1"] { color:#ff9986 }
+.sa summary { cursor:pointer; line-height:1.4 }
+.sa-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:8px }
+.sa-grid>div { display:grid; align-content:start; gap:6px; padding:10px; background:var(--raised); border-radius:12px }
+.sa-grid span { color:var(--muted); font-size:14px }
+.sa-grid b { font-size:21px; font-variant-numeric:tabular-nums }
+.sa dl>div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,auto); gap:12px; padding:10px 0; border-bottom:1px solid var(--border) }
+.sa dd { font-variant-numeric:tabular-nums; text-align:right }
+.sa-timeline { display:flex; align-items:flex-end; overflow-x:auto; scrollbar-width:thin; overscroll-behavior-x:contain }
+.sa-timeline button { flex-direction:column; color:var(--muted); font-size:13px }
+.sa-timeline button span { width:14px; border-radius:5px; background:#697175 }
+.sa-timeline button[aria-pressed=true] span { background:var(--accent) }
+@media(max-width:390px){ .sa-grid {grid-template-columns:repeat(2,minmax(0,1fr))} }

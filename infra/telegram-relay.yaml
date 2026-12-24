@@ -1,0 +1,29 @@
+# Only this restricted relay needs to reach the existing host loopback.
+name: zrd-telegram
+services:
+  relay:
+    image: zrd-staging:${ZRD_RELEASE:?verified release required}
+    command: ["python", "-m", "services.bot.xray_relay"]
+    environment:
+      TELEGRAM_PROXY_URL: "${TELEGRAM_PROXY_URL-socks5h://127.0.0.1:10808}"
+    network_mode: host
+    volumes:
+      - socket:/run/zrd-telegram
+    user: "10001:10001"
+    init: true
+    read_only: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "python", "-m", "services.bot.xray_relay", "--health"]
+      interval: 15s
+      timeout: 4s
+      retries: 3
+      start_period: 8s
+volumes:
+  socket:
+    name: zrd-telegram-socket

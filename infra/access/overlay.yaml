@@ -1,0 +1,80 @@
+# These definitions and their image stay root-owned. No submitted Compose or Dockerfile.
+x-base: &base
+  image: zrd-staging:check-5b0d5566ee3e
+  pull_policy: never
+  user: "10001:10001"
+  read_only: true
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 192
+  cpus: 2
+  mem_limit: 1g
+  tmpfs: ["/tmp:size=160m,noexec,nosuid,nodev"]
+  logging:
+    driver: local
+    options: {max-size: "4m", max-file: "2"}
+
+x-telegram: &telegram
+  TELEGRAM_PROXY_URL: unix:///run/zrd-telegram/api.sock
+  TELEGRAM_MAIN_INVITE_SHA256: ${TELEGRAM_MAIN_INVITE_SHA256:?binding required}
+  TELEGRAM_BOT_TOKEN_FILE: /run/secrets/telegram_token
+  CLOSED_MAIN_GROUP_ID: "-1000000008102"
+
+x-app: &app
+  <<: *base
+  env_file:
+    - /etc/radio-zrd/telegram.env
+    - /etc/radio-zrd/owner.env
+    - /etc/radio-zrd/closed.env
+    - /etc/radio-zrd/runtime.env
+  environment:
+    <<: *telegram
+    PUBLIC_BASE_URL: https://radio-zrd.example.invalid
+    TELEGRAM_INVITES_FILE: /run/secrets/verified_invites
+  secrets: [telegram_token, verified_invites]
+  volumes:
+    - socket:/run/zrd-telegram:ro
+    - ${ZRD_APP:?release required}/services:/app/services:ro
+    - ${ZRD_APP:?release required}/apps/web/dist:/app/apps/web/dist:ro
+  restart: unless-stopped
+  networks: [private, ingress, live]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=3)"]
+    interval: 4s
+    timeout: 4s
+    retries: 6
+
+services:
+  api-a:
+    <<: *app
+    ports: ["127.0.0.1:18781:8000"]
+  api-b:
+    <<: *app
+    ports: ["127.0.0.1:18782:8000"]
+  ops-probe:
+    <<: *base
+    network_mode: none
+    env_file:
+      - /etc/radio-zrd/telegram.env
+      - /etc/radio-zrd/owner.env
+      - /etc/radio-zrd/closed.env
+    environment:
+      <<: *telegram
+      ZRD_BOUND_ADMIN: ${ZRD_BOUND_ADMIN:?admin binding required}
+      ZRD_BOUND_OWNER: ${ZRD_BOUND_OWNER:?owner binding required}
+    secrets: [telegram_token]
+    volumes:
+      - socket:/run/zrd-telegram:ro
+      - /opt/radio-zrd/ops/probe.py:/app/ops_probe.py:ro
+      - /opt/radio-zrd/ops/membership.py:/app/services/bot/membership.py:ro
+    command: ["python", "-B", "-m", "ops_probe"]
+  ops-ddl:
+    <<: *base
+    profiles: [extensions]
+    networks: [private]
+    env_file: /etc/radio-zrd/migrator.env
+    volumes:
+      - /opt/radio-zrd/ops/migrate.py:/app/migrate-extension.py:ro
+      - ${ZRD_APP:?release required}/migrations/extensions:/app/migrations/extensions:ro
+    command: ["python", "-I", "-B", "/app/migrate-extension.py"]

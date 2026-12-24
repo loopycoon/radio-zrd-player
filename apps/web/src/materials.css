@@ -1,0 +1,55 @@
+.zr-materials {min-width:0; max-width:780px}
+.mat-scopes,.mat-heading,.mat-buttons,.mat-filter {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mat-scopes{margin-bottom:14px;gap:4px;background:#1c1f22;padding:4px;border:1px solid var(--border);border-radius:27px}
+.mat-scopes button{flex:auto;border-radius:24px;font-size:.92rem;color:#bac0c4}
+.mat-scopes button[aria-pressed=true]{color:var(--accent);background:#303726}
+.mat-filter{flex-wrap:nowrap;margin-bottom:18px}
+.mat-filter select,.mat-detail select{flex:1;width:100%;min-height:46px;min-width:0;max-width:100%;border-radius:13px;background:var(--surface);text-overflow:ellipsis}
+.mat-filter button.ghost{flex:none;min-width:46px;border:1px solid var(--border);border-radius:14px}
+.zr-materials article{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:var(--surface);border-radius:19px;padding:clamp(14px,3vw,22px);margin:14px 0}
+.zr-materials article h2{font-size:1.25rem;letter-spacing:-.022em;line-height:1.23}
+.zr-materials article p{margin:0;line-height:1.48}
+.mat-heading{justify-content:space-between;font-size:.83rem;color:var(--muted)}
+.mat-heading span{padding:5px 10px;background:var(--raised);border-radius:9px;font-weight:600;color:#d5dcde}
+.mat-heading :is([data-action=returned],[data-action=clarify],[data-action=appeal]){color:#ffd488;background:#393126}
+.mat-heading :is([data-action=approved],[data-action=restored]){color:var(--accent);background:#2b3222}
+.mat-heading :is([data-action=hidden],[data-action=trashed],[data-action=upheld],[data-action=rejected]){color:#ffaba6;background:#3c2829}
+.mat-text,.mat-note,.mat-timeline p{white-space:pre-wrap;overflow-wrap:anywhere}
+.mat-text{color:#c7cdd2}
+.zr-materials .mat-note{background:#101315;border-radius:5px 12px 12px 5px;border-left:3px solid #7a858f;padding:10px 14px;color:#e4e9ed}
+.mat-buttons{margin-top:2px;border-top:1px solid var(--border);padding-top:13px}
+.mat-buttons:empty{display:none}
+.mat-buttons button,.zr-materials .ap-footer button{max-width:100%;min-height:44px;border-radius:22px;padding:8px 15px;line-height:1.28;white-space:normal;overflow-wrap:anywhere}
+.mat-buttons button.primary{margin-left:auto}
+.mat-buttons button.ghost,.mat-more,.mat-retry button{color:#d4dadc;background:var(--raised)}
+.mat-empty{padding:36px 20px;border-radius:16px;background:var(--surface);text-align:center}
+.mat-more{width:100%}
+.mat-detail{display:grid;gap:15px;overflow-wrap:anywhere}
+.mat-picture{display:block;width:100%;max-height:56vh;max-height:56dvh;object-fit:contain;border-radius:12px;background:#101315}
+.mat-gallery{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.9rem;color:var(--muted)}
+.mat-gallery span{flex:1;text-align:center}
+.mat-gallery button.ghost{flex:none;width:44px;height:44px;padding:0;border-radius:50%;background:var(--raised)}
+.mat-detail textarea,.mat-detail label{max-width:100%;min-width:0}
+.mat-detail textarea{resize:vertical}
+.mat-detail select{background:var(--bg)}
+.zr-materials .mat-confirm{display:flex;align-items:center;min-height:44px;cursor:pointer}
+.mat-confirm input{flex:none;width:21px;height:21px;accent-color:var(--accent)}
+.zr-materials .primary.mat-danger:enabled{background:#ffada6;color:#381514}
+.mat-timeline{list-style:none;margin:0 0 0 6px;padding:0 0 0 19px;border-left:1px solid #454d50}
+.mat-timeline li{position:relative;display:grid;gap:5px;padding:0 0 24px}
+.mat-timeline li:last-child{padding-bottom:0}
+.mat-timeline li::before{content:"";position:absolute;left:-24px;top:7px;border-radius:50%;width:9px;height:9px;background:#697077}
+.mat-timeline li:first-child::before{background:var(--accent)}
+.mat-timeline span{font-size:.84rem;color:var(--muted)}
+.mat-timeline li p{color:#dce3e5}
+@media(max-width:460px){
+  .mat-buttons button.primary{width:100%;order:-1}
+  .mat-buttons button.ghost{flex:1}
+  .zr-materials .ap-footer .primary{flex:1 0 100%;order:1;margin:0}
+  .zr-materials .ap-footer .ghost{width:100%;order:2}
+  .zr-materials .ap-footer{gap:6px;padding-block:12px}
+}
+@media(max-width:360px){
+  .mat-scopes button{font-size:.82rem;padding-inline:4px}
+  .zr-materials h1{font-size:1.75rem}
+}

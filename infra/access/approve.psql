@@ -1,0 +1,39 @@
+-- One-time operator approval. Only the authenticated Owner may change the mode later.
+BEGIN;
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '15s';
+SET LOCAL search_path = pg_catalog, public;
+LOCK TABLE public.alembic_version IN SHARE MODE;
+
+DO $approve$
+DECLARE
+    main_group CONSTANT bigint := -1000000008102;
+    installed text;
+    configured jsonb;
+BEGIN
+    SELECT version_num INTO STRICT installed FROM public.alembic_version;
+    IF installed IS DISTINCT FROM '0008' THEN
+        RAISE EXCEPTION 'group_beta: unexpected schema';
+    END IF;
+
+    -- Same lock order as the Owner endpoint. A concurrent change must win or be refused.
+    PERFORM 1 FROM public.beta_access WHERE singleton FOR UPDATE;
+    PERFORM 1 FROM public.config_head WHERE singleton FOR UPDATE;
+    SELECT v.settings #> '{membership,chat_ids,0}' INTO STRICT configured
+      FROM public.config_head h JOIN public.config_versions v ON v.id = h.current_id;
+    IF configured IS DISTINCT FROM to_jsonb(main_group) THEN
+        RAISE EXCEPTION 'group_beta: main group mismatch';
+    END IF;
+
+    UPDATE public.beta_access
+       SET chat_id = main_group, revision = revision + 1,
+           operator_group_id = main_group, operator_approved_at = clock_timestamp()
+     WHERE singleton AND revision = 1 AND chat_id IS NULL
+       AND operator_group_id IS NULL AND operator_approved_at IS NULL;
+    IF NOT FOUND THEN
+        RAISE EXCEPTION 'group_beta: initial approval unavailable';
+    END IF;
+END
+$approve$;
+COMMIT;
+SELECT 'group_beta=active';

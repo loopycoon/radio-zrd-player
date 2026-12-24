@@ -1,0 +1,87 @@
+name: zrd-lab
+x-runtime: &runtime
+  image: zrd-p0:local
+  build:
+    context: .
+    dockerfile: infra/Dockerfile
+    target: lab
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:size=512m,noexec,nosuid,nodev
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 256
+  mem_limit: 1536m
+  cpus: 2
+  networks: [lab]
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:16.11-bookworm@sha256:a2420e9555e2224583fe84d0bb3f0b967e69354ae3a0be55a9c14e251388c4eb
+    networks: [lab]
+    environment:
+      POSTGRES_DB: zrd_lab
+      POSTGRES_USER: zrd
+      POSTGRES_PASSWORD: local-disposable
+    tmpfs:
+      - /var/lib/postgresql/data:size=1536m
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "zrd", "-d", "zrd_lab"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  test:
+    <<: *runtime
+    environment:
+      ZRD_TEST_DSN: postgresql+psycopg://zrd:local-disposable@db/zrd_lab
+    command: ["sh", "-ec", "ruff check . && python -I infra/test-connect-telegram.py && python -m pytest -q"]
+  panel:
+    <<: *runtime
+    networks: [lab, local_ui]
+    image: zrd-panel:local
+    build:
+      context: .
+      dockerfile: infra/Dockerfile
+      target: panel
+    profiles: [demo, radio]
+    ports: ["127.0.0.1:8780:8000"]
+    command: ["python", "-m", "tests.demo"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=2)"]
+      interval: 3s
+      timeout: 4s
+      retries: 12
+  broadcast:
+    <<: *runtime
+    profiles: [radio]
+    depends_on: {}
+    restart: "no"
+    command: ["python", "-m", "tests.broadcast"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health',timeout=2)"]
+      interval: 3s
+      timeout: 4s
+      retries: 12
+  preview:
+    profiles: [radio]
+    image: nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849
+    networks: [lab, local_ui]
+    ports: ["127.0.0.1:8781:8080"]
+    depends_on:
+      panel:
+        condition: service_healthy
+      broadcast:
+        condition: service_healthy
+    read_only: true
+    user: "101:101"
+    tmpfs: ["/tmp:size=16m,noexec,nosuid,nodev"]
+    cap_drop: [ALL]
+    volumes: ["./infra/preview.conf:/etc/nginx/nginx.conf:ro"]
+    entrypoint: ["nginx", "-g", "daemon off;"]
+networks:
+  local_ui: {}
+  lab:
+    internal: true

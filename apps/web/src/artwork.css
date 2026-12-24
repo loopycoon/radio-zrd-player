@@ -1,0 +1,65 @@
+.zrd-art { aspect-ratio: 1; background: var(--raised); color: var(--accent); display: grid;
+  place-items: center; border-radius: 12px; overflow: hidden }
+.zrd-art > img { display: block; width: 100%; height: 100%; object-fit: cover }
+.zrd-art > svg { width: 41%; height: 41% }
+.zrd-art-cover, .zrd-art-avatar {
+  min-width: 0; min-height: 0; aspect-ratio: 1 / 1; align-self: center;
+  grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr)
+}
+.zrd-art-cover > img, .zrd-art-avatar > img { min-width: 0; min-height: 0 }
+.zrd-id3-art {
+  display: block; width: min(100%, 220px); height: auto; object-fit: cover; border-radius: 10px
+}
+.tr-summary .zrd-chart-art { width: clamp(44px, 12vw, 84px); flex: none; align-self: flex-start }
+.tr-summary .zrd-chart-art + div { min-width: 0; overflow-wrap: anywhere }
+.zrd-art-avatar { border-radius: 50% }
+.zrd-art[role=button],.ap-face img[role=button] { cursor:zoom-in }
+.zrd-art[role=button]:focus-visible,.ap-face img[role=button]:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
+body:has(.zrd-photo[open]) { overflow:hidden; overscroll-behavior:none }
+dialog.zrd-photo { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh;
+  max-width:none; max-height:none; overflow:hidden; margin:0; padding:0; border:0; border-radius:0;
+  background:#08090bf7; color:white; user-select:none; overscroll-behavior:none }
+.zrd-photo::backdrop { background:#090a0c }
+.zrd-photo-stage { position:absolute; inset:0; display:grid; place-items:center; grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr); touch-action:none; text-align:center; overflow:hidden }
+.zrd-photo-stage img { display:block; width:auto; height:auto; max-width:100%; max-height:100%;
+  pointer-events:none; -webkit-touch-callout:none }
+.zrd-photo-stage p { max-width:90% }
+.zrd-photo-controls,.zrd-photo-close { position:absolute; display:flex; align-items:center; background:#22262aec;
+  border:1px solid #ffffff38; color:white; border-radius:30px }
+.zrd-photo-controls { bottom:calc(16px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%) }
+.zrd-photo-close { top:calc(16px + env(safe-area-inset-top)); right:calc(16px + env(safe-area-inset-right)) }
+.zrd-photo-controls button,.zrd-photo button.zrd-photo-close { min-height:46px; min-width:46px; padding:0 12px;
+  display:flex; align-items:center; justify-content:center; gap:7px; border-radius:30px }
+.zrd-art-profile { aspect-ratio: 2 / 1 }
+.zrd-art-project { aspect-ratio: auto; min-height: 60px; max-height: 240px }
+.zrd-art-project > img { object-fit: contain; max-height: 240px }
+.zrd-artwork, .zrd-crop { display: grid; gap: 12px; min-width: 0 }
+.zrd-artwork-preview { display: grid; grid-template-columns: minmax(88px, 180px) minmax(0, 1fr);
+  gap: 14px; align-items: start }
+.zrd-artwork-preview canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 12px }
+.zrd-artwork-cover .zrd-artwork-preview canvas { height: auto; aspect-ratio: 1 / 1 }
+.zrd-artwork-avatar .zrd-artwork-preview canvas { border-radius: 50% }
+.zrd-artwork-profile canvas { aspect-ratio: 2 / 1 }
+.zrd-artwork-project canvas { aspect-ratio: auto; height: auto }
+.zrd-post-picture { margin: 8px 0; min-height: 1px }
+.zrd-post-picture img { width: 100%; max-height: 75vh; object-fit: contain; border-radius: 12px }
+.zrd-post-picture .zrd-picture-thumb { max-width: 360px }
+.zrd-artwork-preview input { max-width: 100%; min-width: 0 }
+.zrd-artwork-preview button { margin-top: 8px }
+.zrd-crop input[type=range] { width: 100%; accent-color: var(--accent) }
+.zrd-artwork progress { accent-color: var(--accent); max-width: 100% }
+.zrd-labels { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px }
+.zrd-labels .tr-picks { grid-column: 1 / -1 }
+.zrd-metadata { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr));
+  width: 100%; gap: 10px 16px; margin-block: 12px; font-size: .91rem }
+.zrd-metadata dt { color: var(--muted) }
+.zrd-metadata dd { margin: 3px 0 0 }
+.zrd-description { white-space: pre-wrap }
+.mz-profile { display: grid; grid-template-columns: clamp(60px,16vw,128px) minmax(0,1fr);
+  gap: 16px; align-items: start; margin: 10px 0 26px }
+.mz-profile p { margin: 0 0 8px }
+.mz-profile > .zrd-art-profile { grid-column: 1 / -1 }
+.mz-city { display: flex; align-items: center; gap: 6px; color: var(--muted) }
+.mz-versions .zrd-art { width: 30px }
+.mz-track .mz-demo .mz-art { margin-top: 16px; align-self: start }

@@ -1,0 +1,3 @@
+services:
+  check:
+    command: ["python", "/app/check_liquid.py", "--quality-pcm"]

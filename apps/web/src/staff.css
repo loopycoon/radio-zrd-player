@@ -1,0 +1,67 @@
+.staff article { margin: 14px 0; padding: 18px }
+.staff code { display: block; margin: 6px 0 16px; overflow-wrap: anywhere; font: .85rem/1.5 ui-monospace, monospace; color: var(--muted) }
+.staff dialog code { margin-top: 16px }
+.staff .assign { display: flex; flex-wrap: wrap; gap: 12px }
+.assign select { flex: 1 1 190px }
+.staff details { margin-top: 12px; border-top: 1px solid var(--border) }
+.staff summary { cursor: pointer; color: var(--accent); font-size: .92rem; padding: 14px 0 4px }
+.staff details[open] summary { padding-bottom: 12px }
+.staff .delegation { font-size: .93rem; border-top: 1px solid var(--border) }
+.staff .delegation .ghost { color: var(--text) }
+.staff dl > div { align-items: baseline }
+.staff dd { text-align: right }
+.staff dialog p + p { margin-top: 8px }
+.staff em { font-size: .8rem }
+@media (max-width: 550px) {
+  .staff .row { flex-wrap: wrap }
+  .staff .row h2 { font-size: 1.15rem }
+  .staff .ghost { padding: 0 6px; font-size: .86rem }
+  .staff .assign > * { width: 100% }
+  .staff article { padding: 14px }
+}
+
+.staff-filter { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto; gap:12px; align-items:end; margin:18px 0 }
+.staff-filter label { display:grid; gap:6px; font-size:.8rem; color:var(--muted); min-width:0 }
+.staff-filter label:first-child { grid-column:1/3 }
+.staff-filter :is(input, select) { margin:0; width:100%; min-width:0; font-size:1rem }
+.staff-filter input[type=search] { min-height:44px; padding:0 12px; color:var(--text); background:var(--bg,#101114); border:1px solid var(--border); border-radius:10px }
+.staff-filter input[type=search]:focus { outline:2px solid var(--accent); outline-offset:2px }
+.staff-filter button { min-height:44px }
+.staff-count { font-size:.86rem; color:var(--muted); font-variant-numeric:tabular-nums }
+.staff-person, .staff-name, .staff-changes { overflow-wrap:anywhere; min-width:0 }
+.staff-head { display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:14px; align-items:start }
+.staff-avatar { width:52px; height:52px; border-radius:50%; overflow:hidden; background:var(--surface,#25282b); color:var(--accent); display:grid; place-items:center; font-weight:700 }
+.staff-avatar .zrd-art { width:100%; height:100% }
+.staff-name { display:grid; gap:4px; color:var(--muted); line-height:1.35; font-size:.9rem }
+.staff-name strong { font-size:1.1rem; color:var(--text); line-height:1.25 }
+.staff-number { display:flex; flex-wrap:wrap; gap:2px; align-items:center; font-size:.84rem }
+.staff-number bdi { color:var(--text); user-select:text; -webkit-user-select:text; font-variant-numeric:tabular-nums }
+.staff .staff-number button { width:40px; min-height:40px; padding:0; justify-content:center }
+.staff .staff-badge { border:1px solid var(--border); color:var(--accent); font-weight:600; padding:5px 10px; font-size:.78rem; border-radius:24px; width:max-content; max-width:100% }
+.staff-summary { display:flex; flex-wrap:wrap; align-items:center; gap:5px 14px; font-size:.83rem; color:var(--muted); margin:10px 0 }
+.staff-summary a { color:var(--accent); padding:7px 0 }
+.staff dl.staff-facts { margin:12px 0 16px; border-top:1px solid var(--border) }
+.staff dl.staff-facts>div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:8px; padding:8px 0; line-height:1.3; font-size:.88rem }
+.staff .staff-facts dd { margin:0; font-variant-numeric:tabular-nums }
+.staff .staff-facts time, .staff-changes time { font-size:.82rem; color:var(--muted) }
+.staff .assign select { min-width:0 }
+.staff-changes { margin-top:12px }
+.staff-changes section { border-left:2px solid var(--border); padding:6px 12px; margin-bottom:8px }
+.staff .staff-tech summary { color:var(--muted) }
+.staff dialog .staff-name { margin:16px 0 }
+@media (max-width:550px) {
+  .staff-filter { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px }
+  .staff-filter label:first-child { grid-column:1/-1 }
+  .staff-filter label:nth-of-type(2), .staff-filter label:nth-of-type(3) { grid-row:2 }
+  .staff-filter select { padding-inline:8px }
+  .staff-head { grid-template-columns:42px minmax(0,1fr); gap:8px 10px }
+  .staff-avatar { width:42px; height:42px }
+  .staff .staff-badge { grid-column:2 }
+}
+@media (max-width:374px) {
+  .staff-filter { grid-template-columns:minmax(0,1fr) auto }
+  .staff-filter label:nth-of-type(2), .staff-filter label:nth-of-type(3) { grid-column:1/-1 }
+  .staff-filter label:nth-of-type(3) { grid-row:3 }
+  .staff dl.staff-facts>div { grid-template-columns:minmax(0,1fr); gap:4px }
+  .staff .staff-facts dd { text-align:left }
+}

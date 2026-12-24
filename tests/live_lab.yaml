@@ -1,0 +1,65 @@
+name: zrd-live-cc0-lab
+x-code: &code
+  image: zrd-p0:local
+  pull_policy: never
+  networks: [live]
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  read_only: true
+  tmpfs: ["/tmp:size=64m,noexec,nodev,nosuid"]
+  restart: "no"
+  logging:
+    driver: local
+services:
+  redis:
+    extends: {file: ../infra/live/compose.yaml, service: redis}
+    restart: "no"
+  icecast:
+    extends: {file: ../infra/live/compose.yaml, service: icecast}
+    image: zrd-p0:local
+    restart: "no"
+    logging: {driver: local}
+    volumes: ["../services:/app/services:ro"]
+  liquidsoap:
+    extends: {file: ../infra/live/compose.yaml, service: liquidsoap}
+    restart: "no"
+    pull_policy: never
+    volumes: ["../infra/live/main.liq:/main.liq:ro"]
+    logging:
+      driver: local
+  db:
+    extends: {file: ../compose.yaml, service: db}
+    networks: [live]
+  scheduler:
+    <<: *code
+    command: ["python", "-m", "tests.live_lab"]
+    environment:
+      ZRD_TEST_DSN: postgresql+psycopg://zrd:local-disposable@db/zrd_lab
+    volumes:
+      - live-redis:/run/zrd-redis:ro
+      - live-audio:/air
+      - ../services:/app/services:ro
+      - ../migrations:/app/migrations:ro
+      - ../config:/app/config:ro
+      - ../tests:/app/tests:ro
+      - ../.tmp/rights/boundary/test.mp3:/input.mp3:ro
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      icecast: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-m", "services.radio.live", "health"]
+      interval: 2s
+      timeout: 4s
+      retries: 12
+networks:
+  live: {internal: true}
+  lab: {internal: true}
+volumes:
+  live-redis:
+    driver_opts: {type: tmpfs, device: tmpfs, o: "size=1m,uid=10001,gid=10001,mode=0700,noexec,nodev,nosuid"}
+  live-auth:
+    driver_opts: {type: tmpfs, device: tmpfs, o: "size=1m,uid=10001,gid=10001,mode=0750,noexec,nodev,nosuid"}
+  live-audio:
+    driver_opts: {type: tmpfs, device: tmpfs, o: "size=48m,uid=10001,gid=10001,mode=0750,noexec,nodev,nosuid"}

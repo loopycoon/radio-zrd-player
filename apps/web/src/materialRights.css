@@ -1,0 +1,9 @@
+.zr-permissions {
+  min-inline-size:0; border:1px solid var(--border); border-radius:15px;
+  padding:16px; margin:10px 0; display:grid; gap:12px
+}
+.zr-permissions legend {font-weight:700; padding:0 6px}
+.zr-permissions p {font-size:.87rem; color:var(--muted); margin:0}
+.zr-permissions .tr-check {font-size:.95rem; min-height:32px}
+.zr-permissions > label:not(.tr-check) {display:grid; gap:8px; min-width:0}
+.zr-permissions select {width:100%; min-width:0}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "product": "RADIO ZRD",
+  "locale": "ru-RU",
+  "membership": {
+    "chat_ids": [-1000000008102, -1000000008104],
+    "invite_urls": ["", ""]
+  },
+  "radio": {
+    "broadcast_enabled_mode": "24_7",
+    "audio_codec": "mp3",
+    "channels": 2,
+    "sample_rates_hz": [44100, 48000],
+    "bitrate_mode": "cbr",
+    "bitrate_kbps": 320,
+    "min_repeat_interval_hours": 6,
+    "allow_repeat_when_insufficient_tracks": true,
+    "premiere_priority": true,
+    "interrupt_current_track": false,
+    "rotation_weights_percent": {"top": 30, "under_rated": 30, "recent": 20, "library": 20}
+  },
+  "uploads": {
+    "time_zone": "Europe/Moscow",
+    "format": "mp3",
+    "channels": 2,
+    "sample_rates_hz": [44100, 48000],
+    "bitrate_mode": "cbr",
+    "bitrate_kbps": 320,
+    "max_duration_seconds": 480,
+    "max_file_bytes": 24000000,
+    "max_storage_bytes": 20000000,
+    "daily_limit_per_user": 5,
+    "queue_limit_per_user": 5,
+    "genre_required": true,
+    "style_required": true,
+    "rights_confirmation_required": true
+  },
+  "community": {
+    "daily_posts": 12, "daily_comments": 60, "daily_responses": 24,
+    "daily_pair_credits": 1,
+    "daily_help": 24, "daily_images": 40, "max_follows": 250
+  },
+  "images": {
+    "max_input_bytes": 10000000,
+    "avatar_pixels": 512,
+    "avatar_bytes": 80000,
+    "avatar_thumb_pixels": 128,
+    "avatar_thumb_bytes": 15000,
+    "cover_pixels": 800,
+    "cover_bytes": 150000,
+    "cover_thumb_pixels": 256,
+    "cover_thumb_bytes": 35000,
+    "profile_pixels": 1200,
+    "profile_bytes": 180000,
+    "profile_thumb_pixels": 320,
+    "profile_thumb_bytes": 35000,
+    "project_pixels": 1280,
+    "project_bytes": 200000,
+    "project_thumb_pixels": 480,
+    "project_thumb_bytes": 45000
+  },
+  "storage": {"provider": "telegram_private_channel", "persistent_audio_on_vps": false},
+  "moderation": {"mode": "hybrid", "initial_manual_approved_tracks": 1, "initial_review_roles": ["owner", "admin"], "manual_on_match": true, "fail_closed_on_unavailable": true},
+  "ratings": {"time_zone": "Europe/Samara", "track_chart_method": "wilson_lower_bound", "wilson_z": 1.96, "chart_min_votes": 10, "min_dislike_comment_chars": 30, "unique_vote_per_version": true, "allow_vote_change_and_withdrawal": true, "allow_self_vote": false, "version_specific": true, "cumulative_across_airings": true, "types": ["tracks", "artists", "reviewers", "participants"]},
+  "reputation": {"useful_review_by_author": 5, "useful_review_by_moderator": 10, "confirmed_collaboration": 20, "confirmed_project_support": 10, "spam_or_abuse": -10, "confirmed_copyright_violation": -100, "ordinary_vote": 0},
+  "notifications": {"premiere_notice_minutes": 10, "telegram_opt_in": true, "in_app": true, "do_not_disturb_supported": true},
+  "profiles": {"city_required": true, "city_selection": "manual", "geolocation": false, "auto_create_city_topics": false},
+  "ui": {"theme": "Underground", "tabs": ["radio", "people", "add", "news", "cabinet"], "persistent_mini_player": true},
+  "feature_flags": {"ai_feedback_summary": false, "artist_music": true, "single_stream": false, "weighted_rotation": false, "experimental_rankings": false, "reputation_corrections": false},
+  "roles": ["owner", "admin", "moderator", "user"]
+}

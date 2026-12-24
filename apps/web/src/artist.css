@@ -1,0 +1,262 @@
+.ap-sheet:not([open]) { display:none }
+/* The artist stage shares the existing RADIO ZRD navigation, player and surface colors. */
+.shell.ap-main,body:has(.ap-main) .shell.zr-subtabs,body:has(.ap-main) header .shell { max-width:1320px }
+.shell.ap-main { padding-top:clamp(16px,2.3vw,32px); padding-bottom:48px; --ap-border:#ffffff20 }
+.ap-main button, .ap-main a { max-width:100%; overflow-wrap:anywhere }
+.ap-preview,.ap-saved { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:12px; color:var(--accent) }
+.ap-preview button { margin-left:auto }
+.ap-hero {
+  position:relative; isolation:isolate; overflow:hidden; border-radius:24px; color:white;
+  background:linear-gradient(116deg,transparent 48%,#b9f64a7a 48.15%,transparent 48.35%),
+    repeating-radial-gradient(ellipse at 88% 100%,transparent 0 15px,#d4ecaf18 16px 17px,transparent 18px 28px),
+    radial-gradient(ellipse at 75% 40%,#475a36,#121515 78%);
+  display:flex; align-items:center; min-height:clamp(300px,29vw,400px);
+  padding:clamp(22px,3.6vw,50px); margin-bottom:clamp(20px,3vw,38px)
+}
+.ap-hero > .zrd-art-profile { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto;
+  border-radius:0; z-index:-2; background:none }
+.ap-hero > .zrd-art-profile img { object-position:65% 42%; position:absolute; inset:0 }
+.ap-hero > .zrd-art-profile svg { display:none }
+.ap-hero::before { position:absolute; inset:0; content:""; z-index:-1; pointer-events:none;
+  background:linear-gradient(90deg,#050607ed 0%,#0506079e 36%,transparent 80%),linear-gradient(0deg,#050607ba,transparent 72%) }
+.ap-hero-text { width:min(66%, 840px); min-width:0; text-shadow:0 2px 10px #0007 }
+.ap-kicker,.ap-place,.ap-place span,.ap-tags,.ap-actions,.ap-line,.ap-more,.ap-new,.ap-skills,.ap-id,.ap-listener,.ap-intro {
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap }
+.ap-kicker { color:var(--accent); text-transform:uppercase; font-size:.86rem; font-weight:750;
+  letter-spacing:.09em; flex-wrap:nowrap }
+.ap-hero h1 { letter-spacing:-.055em; font-size:clamp(3.3rem,6.4vw,5.9rem); font-weight:700;
+  line-height:1.04; margin:10px 0 20px }
+.ap-hero .ap-long { font-size:clamp(2rem,4vw,4rem); letter-spacing:-.04em }
+.ap-place { gap:6px 17px }
+.ap-place span { flex-wrap:nowrap }
+.ap-place svg, .ap-kicker svg { flex:none }
+.ap-tags { margin-top:18px }
+.ap-tags span,.ap-skills button { border:1px solid #ffffff38; background:#ffffff0a; border-radius:30px;
+  padding:6px 14px; line-height:1.3; font-size:.91rem }
+.ap-actions:not(:empty) { margin-top:26px }
+.ap-actions button { display:inline-flex; min-height:50px; border:1px solid #ffffff38;
+  color:white; border-radius:30px; padding:8px 20px; background:#202222c9; font-size:1rem }
+.ap-actions button[title] { min-width:50px; padding:8px }
+.ap-actions .ap-listen,.ap-actions .ap-listen[aria-pressed=true] { background:var(--accent); color:#0a1004;
+  border-color:var(--accent); font-weight:720 }
+.ap-layout { display:grid; grid-template-columns:minmax(0,1.98fr) minmax(0,1fr); align-items:start; gap:clamp(24px,4.7vw,64px) }
+.ap-bio,.ap-intro { border:1px solid var(--ap-border); border-radius:20px; padding:clamp(18px,2vw,26px); background:var(--surface); min-width:0 }
+.ap-bio { display:grid; grid-template-columns:minmax(0,1fr); gap:20px }
+.ap-id { flex-wrap:nowrap; gap:15px; min-width:0 }
+.ap-id > div:last-child { min-width:0 }
+.ap-id h2 { font-size:1.4rem; letter-spacing:-.04em }
+.ap-id p,.ap-id small,.ap-bio dt,.ap-line h3 { color:var(--muted); font-size:.91rem; margin:4px 0 0 }
+.ap-id strong { display:block; color:var(--text) }
+.ap-face { position:relative; overflow:hidden; width:56px; aspect-ratio:1; border-radius:50%; flex:none; background:var(--accent);
+  color:#151918; display:grid; place-items:center; font-size:1.5rem; font-weight:850; letter-spacing:-.035em }
+.ap-face > img, .ap-face > .zrd-art { width:100%; height:100%; object-fit:cover; position:absolute; inset:0 }
+.ap-face > .zrd-art-avatar {border-radius:inherit}
+/* Keep the round listener portrait. Artist avatars match the square crop in the editor. */
+.ap-bio .ap-id .ap-face,
+.mm-entry a[href^="#artist/"] > .ap-face,
+.people-person:has(h2 > a[href^="#artist/"]) > .ap-face,
+.feed-author:has(> div > a[href^="#artist/"]) > .ap-face,
+.ap-face:has(+ .fl-person > a[href^="#artist/"]) {border-radius:18%}
+.ap-portraits .ap-avatar .zrd-artwork-preview :is(.zrd-art-avatar,canvas,label),
+.ap-portraits .ap-avatar .ap-pick-hint {border-radius:15%}
+.ap-bio .zrd-description { color:#eef0f3; font-size:1.05rem; line-height:1.62; margin:0 }
+.ap-open { color:var(--accent); display:inline-flex; align-items:center; gap:10px }
+.ap-open::before { content:""; flex:none; border-radius:50%; width:7px; height:7px; background:currentColor; box-shadow:0 0 0 5px #b9f64a16 }
+.ap-contacts { border-top:1px solid var(--border); padding-top:8px }
+.ap-line { justify-content:space-between; margin:0 0 6px }
+.ap-line button { min-width:44px; color:var(--muted) }
+.ap-brands { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+.ap-brands :is(button,a) { display:inline-flex; align-items:center; justify-content:center; min-width:44px;
+  min-height:44px; font-size:.9rem; border-radius:50%; border:1px solid #ffffff11; background:#2a2e33; color:white; gap:0 }
+.ap-brands :is(button,a):hover { color:var(--accent); border-color:currentColor }
+.ap-brands strong { font-size:.85rem; font-weight:850; letter-spacing:-.1em; color:inherit }
+.ap-brands .ap-other { padding:7px 14px; border-radius:22px; gap:6px }
+.ap-bio dl div + div { margin-top:12px }
+.ap-bio .mz-activity dl div + div { margin:0 }
+.ap-bio dd { margin:0 }
+.ap-bio .mz-activity { margin:0; padding:14px 0 0; border-bottom:0 }
+.ap-more { margin-top:16px; gap:4px 10px }
+.ap-more :is(a,button) { display:inline-flex; align-items:center; padding:0; min-height:44px; color:var(--muted); font-size:.88rem }
+.ap-intro { margin-bottom:24px; justify-content:space-between; gap:20px }
+.ap-intro h1 { font-size:clamp(1.5rem,3vw,2.4rem) }
+.ap-intro small { color:var(--accent) }
+.ap-listener { gap:18px }
+.ap-listener button { border:1px solid var(--border) }
+.ap-main .mz-tabs { column-gap:clamp(12px,2vw,28px); flex-wrap:nowrap }
+.ap-main .mz-tabs button:not(.ap-new) { font-size:clamp(1.02rem,1.85vw,1.5rem); letter-spacing:-.045em; text-transform:none;
+  font-weight:720; border-radius:0; gap:.4em }
+.ap-main .mz-tabs button:not(.ap-new)[aria-pressed=true] { color:white; border-color:var(--accent) }
+.ap-main .mz-tabs button:not(.ap-new) span { display:grid; place-items:center; min-width:1.68em; padding:2px 5px;
+  border-radius:8px; font-size:.88rem; letter-spacing:0; background:var(--raised) }
+.ap-main .mz-tabs button[aria-pressed=true] span { color:var(--accent); background:#b9f64a18 }
+.ap-main .mz-tabs .ap-new { min-width:44px; min-height:44px; margin-left:auto; padding:5px 16px; border:1px solid var(--border);
+  font-weight:600; font-size:.92rem; border-radius:24px; color:var(--text); letter-spacing:normal; text-transform:none }
+.ap-main .mz-tools { margin:4px 0; color:var(--muted) }
+.ap-main .mz-tools select { width:auto; max-width:100%; background:transparent }
+.ap-main .mz-tools select option { background:var(--surface) }
+.ap-main .mz-rows { gap:0 }
+.ap-main article.ap-song { display:flex; align-items:center; gap:clamp(12px,1.2vw,18px); padding:18px 0;
+  border-radius:0; border:0; border-bottom:1px solid var(--border); background:none }
+.ap-song .mz-art { width:clamp(62px,5.3vw,78px); margin:0; flex:none; aspect-ratio:1 }
+.ap-song .mz-art > .zrd-art,.ap-song .mz-art > .mz-cover { width:100%; height:100%; border-radius:10px }
+.ap-main .ap-song > .mz-play { position:static; background:var(--raised); color:white; flex:none; width:44px; height:44px; min-height:44px }
+.ap-song .mz-body { display:block; min-width:0; flex:1; padding:0 }
+.ap-song .mz-body h2 { margin:0 0 5px; font-size:1.13rem; letter-spacing:-.03em }
+.ap-song .mz-body p,.ap-tail { font-size:.9rem; color:var(--muted) }
+.ap-tail { display:flex; align-items:center; gap:10px; font-variant-numeric:tabular-nums }
+.ap-tail button { min-width:44px }
+.ap-track-edit { display:flex; flex-wrap:wrap; gap:0 12px; margin-top:4px }
+.ap-track-edit button { color:var(--muted); text-align:left; justify-content:start; font-size:.81rem; padding:0; min-height:35px }
+.ap-track-edit button:hover { color:var(--accent) }
+.ap-main .ap-song .te-pencil { right:-5px; top:-5px; height:35px; width:35px; min-height:35px }
+
+/* Native modal keeps focus inside the questionnaire and the dock behind it. */
+body:has(.ap-sheet[open]) { overflow:hidden }
+.ap-sheet { --pad:clamp(16px,4vw,28px); margin:auto; max-width:calc(100vw - 24px); width:650px; padding:0;
+  border:1px solid #44494d; border-radius:24px; outline:2px solid var(--accent); outline-offset:3px;
+  color:var(--text); background:#1b1e21; overflow:hidden; overflow-wrap:anywhere; max-height:calc(100vh - 38px);
+  max-height:calc(100dvh - 38px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) }
+.ap-sheet[open] { display:flex; flex-direction:column }
+.ap-sheet::backdrop { background:#06080acc; backdrop-filter:blur(5px) }
+.ap-sheet-top,.ap-footer { display:flex; flex:none; align-items:center; gap:10px; padding:16px var(--pad) }
+.ap-sheet-top { justify-content:space-between; border-bottom:1px solid var(--border) }
+.ap-sheet-top h2 { margin:0; font-size:1.45rem; font-weight:740 }
+.ap-sheet-top button { width:44px; color:var(--muted); margin-right:-10px; flex:none }
+.ap-sheet-content { overflow:auto; overscroll-behavior:contain; padding:18px var(--pad) 28px }
+.ap-sheet fieldset { min-width:0; margin:0; border:0; padding:0 }
+.ap-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 24px }
+.ap-tabs button { border:1px solid #394047; border-radius:24px; background:#23272c; color:#c4c9cd;
+  min-height:40px; font-size:.96rem; padding:5px 12px }
+.ap-tabs button[aria-pressed=true],.ap-skills button[aria-pressed=true] { color:var(--accent);
+  border-color:#b9f64a70; background:#b9f64a10 }
+.ap-sheet .ap-section:not([hidden]), .ap-social { display:grid; grid-template-columns:minmax(0,1fr); gap:18px }
+.ap-sheet label { display:grid; gap:8px; font-weight:550; min-width:0; font-size:.98rem }
+.ap-sheet input:is([type=text],[type=url],[type=number]),.ap-sheet textarea { color:white; border:1px solid #3e444c;
+  width:100%; margin:0; padding:12px 14px; font-size:1rem; min-height:50px; background:#101215; border-radius:12px; font-weight:400 }
+.ap-sheet input:focus-visible,.ap-sheet textarea:focus-visible { outline:1px solid var(--accent); outline-offset:1px }
+.ap-sheet .ap-switch { display:flex; align-items:center; justify-content:space-between; min-height:40px; gap:12px; cursor:pointer }
+.ap-switch input[type=checkbox] { appearance:none; display:block; position:relative; cursor:pointer; margin:0; width:48px; height:28px;
+  border-radius:20px; background:#53595e; flex:none }
+.ap-switch input[type=checkbox]::before { content:none }
+.ap-switch input[type=checkbox]:checked { background:var(--accent) }
+.ap-switch input::after { content:""; position:absolute; top:4px; left:4px; width:20px; height:20px; background:white; border-radius:50% }
+.ap-switch input:checked::after { background:#111709; left:24px }
+.ap-sheet p { color:var(--muted); margin:0; font-size:.91rem; line-height:1.5 }
+.ap-sheet [role=alert] { color:var(--error); padding:0; width:100% }
+.ap-sheet h3 { margin:4px 0 0; font-size:1rem }
+.ap-sheet summary { padding-block:8px; color:var(--muted); cursor:pointer }
+.ap-sheet details label { margin-top:10px }
+.ap-portraits { display:grid; grid-template-columns:var(--size) minmax(0,1fr); gap:14px; align-items:start }
+.ap-portraits .ap-profile { grid-column:2 }
+.ap-portraits .ap-avatar.ap-cropping + .ap-profile,
+.ap-portraits .ap-avatar:has([role=alert]),
+.ap-portraits .ap-avatar:has([role=alert]) + .ap-profile { grid-column:1/-1 }
+.ap-photo-reasons { display:grid; gap:2px; flex:1 0 100%; font-size:.82rem }
+.ap-photo-reasons>span { font-weight:650 }
+.ap-photo-reasons>div { display:flex; gap:8px; align-items:center; justify-content:space-between }
+.ap-photo-reasons button { min-height:36px; padding:0 4px; color:var(--accent); white-space:nowrap }
+@media(max-width:480px){
+  .ap-sheet .ap-footer .primary { flex:none; width:auto }
+  .ap-sheet .ap-picker.ap-cropping .mz-actions .primary { width:auto }
+}
+.ap-work-link { display:flex; align-items:center; gap:6px; width:fit-content; max-width:100%;
+  min-height:40px; color:var(--accent); overflow-wrap:anywhere }
+.ap-work-link svg { flex:none }
+.ap-portraits,.ap-picker { --size:clamp(72px,17vw,100px) }
+.ap-picker { position:relative; min-width:0 }
+.ap-picker .zrd-artwork-preview { display:block; position:relative }
+.ap-picker:not(.ap-cropping) .zrd-artwork-preview > .zrd-art {
+  border:1px solid #484e53; background:#292e34; height:var(--size); width:100%; position:relative }
+.ap-picker.ap-avatar:not(.ap-cropping) .zrd-artwork-preview > .zrd-art { width:var(--size) }
+.ap-picker:not(.ap-cropping) .zrd-art img { opacity:.62; position:absolute; inset:0 }
+.ap-picker .zrd-art svg { display:none }
+.ap-picker .zrd-artwork-preview label,.ap-pick-hint { position:absolute; inset:0 0 auto; height:var(--size); cursor:pointer }
+.ap-picker.ap-avatar .zrd-artwork-preview label,.ap-avatar .ap-pick-hint { width:var(--size); border-radius:50% }
+.ap-picker .zrd-artwork-preview label { opacity:0; z-index:1; overflow:hidden }
+.ap-picker .zrd-artwork-preview label input { cursor:pointer; position:absolute; inset:0; width:100%; height:100% }
+.ap-picker .zrd-artwork-preview:focus-within > .zrd-art { outline:2px solid var(--accent) }
+.ap-pick-hint { display:flex; align-items:center; justify-content:center; gap:6px; font-weight:700;
+  white-space:nowrap; font-size:.92rem; pointer-events:none }
+.ap-picker .zrd-artwork-preview .ghost { padding:0; text-align:left; font-weight:500; margin-top:10px }
+.ap-portraits .ap-picker.ap-cropping { grid-column:1/-1 }
+.ap-picker.ap-cropping .mz-actions { display:flex; flex-wrap:wrap; gap:6px; scroll-margin-block:12px }
+.ap-picker.ap-cropping .mz-actions button { padding-inline:10px; font-size:.89rem }
+.ap-picker.ap-cropping .mz-actions:focus { outline:1px solid var(--accent); outline-offset:3px; border-radius:12px }
+.ap-cropping .zrd-artwork-preview label { display:none }
+.ap-cropping canvas { max-width:420px; margin:auto }
+.ap-cropping input[type=range] { min-height:36px; padding:0 }
+.ap-sheet .ap-add { padding:6px 12px; border:1px solid var(--border); border-radius:16px; justify-self:start; color:var(--accent) }
+.ap-social { border-top:1px solid var(--border); padding-top:14px; gap:12px }
+.ap-social-tools { display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:end }
+.ap-social-tools .ap-switch { margin-right:auto; font-size:.85rem }
+.ap-social-tools button { min-width:38px; color:var(--muted) }
+.ap-footer { flex-wrap:wrap; padding-block:18px; border-top:1px solid var(--border); max-height:38dvh; overflow-y:auto }
+.ap-footer p { width:100% }
+.ap-footer .ap-eye { background:#272b2f; border-radius:50%; width:48px; min-height:48px }
+.ap-plain { padding:0; color:var(--muted); font-weight:500 }
+.ap-footer .primary { margin-left:auto; font-size:1rem; border-radius:28px; padding-inline:23px }
+
+@media(max-width:850px) {
+  .ap-layout { grid-template-columns:minmax(0,1fr) }
+  .ap-hero-text { width:85% }
+  .ap-hero h1 { font-size:clamp(2.2rem,11.3vw,4.3rem) }
+  .ap-hero .ap-long { font-size:clamp(1.95rem,5vw,3rem) }
+  .ap-intro { align-items:start }
+}
+@media(max-width:620px) {
+  .ap-hero { min-height:270px; padding:20px; border-radius:18px; align-items:end }
+  .ap-hero-text { width:100% }
+  .ap-hero > .zrd-art-profile img { object-position:75% 44% }
+  .ap-hero::before { background:linear-gradient(90deg,#050607b3,transparent 88%),linear-gradient(0deg,#050607f7,transparent 95%) }
+  .ap-kicker { font-size:.74rem }
+  .ap-hero h1 { margin:8px 0 14px }
+  .ap-place { font-size:.87rem }
+  .ap-tags { gap:5px; margin-top:14px }
+  .ap-tags span { font-size:.77rem; padding:4px 9px }
+  .ap-actions:not(:empty) { margin-top:18px }
+  .ap-actions button,.ap-actions button[title] { font-size:.88rem; min-width:44px; min-height:44px; padding:6px 12px }
+  .ap-actions .ap-listen { padding-inline:18px }
+  .ap-main .mz-tabs .ap-new { padding:5px; justify-content:center; border-radius:50% }
+  .ap-new span { display:none }
+  .ap-main article.ap-song { display:grid; grid-template-columns:auto auto minmax(0,1fr) auto;
+    align-items:center; gap:0 clamp(6px,2.2vw,12px); padding-block:16px 10px }
+  .ap-song .mz-body { display:contents }
+  .ap-song > .mz-play { grid-area:1/1/3/2 }
+  .ap-main .ap-song .mz-art { grid-area:1/2/3/3; width:clamp(52px,15vw,64px); min-width:0 }
+  .ap-main .ap-song .te-pencil { height:32px; width:32px; min-height:32px }
+  .ap-song .mz-body h2 { font-size:1rem; grid-area:1/3; align-self:end; margin-bottom:3px }
+  .ap-song .mz-body p { font-size:.82rem; grid-area:2/3; align-self:start }
+  .ap-song .mz-body em { grid-column:1/-1 }
+  .ap-tail { flex-direction:column; gap:0; font-size:.82rem; grid-area:1/4/3/5 }
+  .ap-track-edit { grid-column:1/-1; justify-content:space-between; margin-top:6px; gap:0 8px }
+  .ap-track-edit button { font-size:clamp(.71rem,3.1vw,.86rem); min-height:40px }
+  .ap-main .mz-tools .ghost,.ap-main .mz-tools select { font-size:.79rem; padding-inline:3px }
+  .ap-main .ap-preview { font-size:.86rem }
+}
+@media(max-width:500px) {
+  .ap-sheet { --pad:14px; border-radius:19px; max-width:calc(100vw - 18px) }
+  .ap-sheet-top,.ap-footer { padding-block:10px }
+  .ap-sheet-top h2 { font-size:1.15rem }
+  .ap-tabs { margin-bottom:14px; gap:4px }
+  .ap-tabs button { font-size:clamp(.72rem,3.7vw,.88rem); padding:4px 7px }
+  .ap-picker .zrd-artwork-preview .ghost { font-size:.81rem }
+  .ap-sheet .ap-section:not([hidden]) { gap:14px }
+  .ap-sheet label { font-size:.91rem }
+  .ap-footer { gap:6px }
+  .ap-footer .primary { padding:0 14px; font-size:.9rem }
+  .ap-footer .ap-eye { width:42px; min-height:42px }
+  .ap-plain { font-size:.88rem }
+}
+@media(max-width:450px) {
+  .ap-actions button[aria-label="Редактировать"] span { display:none }
+  .ap-actions button[aria-label="Редактировать"] { padding:6px }
+}
+@media(max-width:375px) {
+  .ap-hero { padding:16px }
+  .ap-sheet .ap-social-tools .ap-switch { width:100% }
+  .ap-tabs button { padding-inline:6px }
+  .ap-intro { padding:16px }
+  .ap-intro .primary { padding-inline:12px }
+  .ap-main .mz-tabs button:not(.ap-new) { gap:4px }
+  .ap-main .mz-tabs button:not(.ap-new) span { font-size:.76rem }
+}

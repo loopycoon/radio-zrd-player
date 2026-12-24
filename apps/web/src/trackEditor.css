@@ -1,0 +1,105 @@
+.mz .te-pencil {
+  position: absolute; top: 5px; right: 5px; min-height: 44px; width: 44px;
+  color: var(--text); background: #101317e6; border-radius: 50%;
+  box-shadow: 0 0 0 1px #ffffff42 inset, 0 2px 6px #0005;
+}
+.mz .te-pencil:hover { color: var(--accent) }
+.te-launch { display: flex; flex-wrap: wrap; gap: 0 16px; max-width: 100% }
+.te-launch button { padding: 4px 0; font-size: .92rem; color: var(--accent); text-align: left }
+.te-launch button + button { color: var(--text) }
+.te-launch button:hover { text-decoration: underline }
+dialog.te {
+  width: min(94vw, 680px); max-width: calc(100vw - 12px);
+  max-height: 92vh; max-height: min(92dvh, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px));
+  padding: 0; color: var(--text); overflow: hidden; overflow-wrap: anywhere;
+}
+.te[open] { display: flex; flex-direction: column }
+.te .te-header, .te .te-footer {
+  flex-shrink: 0; padding: 14px 20px; background: var(--surface);
+}
+.te .te-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border) }
+.te .te-header small { font: bold .76rem ui-monospace, monospace; letter-spacing: .06em; color: var(--accent) }
+.te .te-header h2 { margin: 3px 0 0; font-size: 1.35rem }
+.te .te-header button { padding: 0; min-width: 44px; color: var(--text) }
+.te .te-scroll { overflow: auto; overscroll-behavior: contain; padding: 16px 20px }
+.te .te-notice { margin-bottom: 12px; border-left: 3px solid var(--accent); padding-left: 12px }
+.te .te-notice p { margin: 4px 0; line-height: 1.42; font-size: .9rem }
+.te .te-notice [role=status] { color: var(--accent); font-weight: 650 }
+.te .te-fields { margin: 0; padding: 0; min-width: 0; border: 0; gap: 0 }
+.te .te-fields details { border-bottom: 1px solid var(--border); min-width: 0 }
+.te .te-fields summary {
+  display: flex; align-items: center; gap: 8px; min-height: 52px; cursor: pointer; font-weight: 650; list-style: none;
+}
+.te summary::-webkit-details-marker { display: none }
+.te .te-fields details[open] > summary { color: var(--accent) }
+.te details[open] > summary svg { transform: rotate(90deg) }
+.te .te-group, .te .te-pair { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px }
+.te .te-group { padding-bottom: 16px }
+.te .te-pair { grid-template-columns: repeat(auto-fit,minmax(min(224px,100%),1fr)) }
+.te .te-group label, .te .te-group fieldset { min-width: 0 }
+.te .te-group fieldset { margin: 0; border: 1px solid var(--border); border-radius: 12px }
+.te .te-group fieldset details { border-bottom: none }
+.te .te-group fieldset details[open] { display: grid; gap: 10px }
+.te .te-group fieldset summary { min-height: 44px }
+.te .te-group fieldset summary::after { content: "+" }
+.te .te-group fieldset details[open] summary::after { content: "−" }
+.te .te-group button { max-width: 100% }
+.te .te-group .tr-picks button { height: auto; overflow-wrap: anywhere }
+.te .zrd-artwork-preview { grid-template-columns: minmax(80px, 34%) minmax(0,1fr) }
+.te .zrd-artwork-preview .ghost { padding: 6px 12px }
+.te .zrd-artwork-preview > div > label {
+  position: relative; display: flex; padding: 8px 12px; min-height: 44px; align-items: center; justify-content: center;
+  background: var(--raised); border: 1px solid var(--border); border-radius: 9px;
+  color: var(--accent); font-weight: 600; overflow: hidden;
+}
+.te .zrd-artwork-preview > div > label:focus-within { outline: 2px solid var(--accent); outline-offset: 3px }
+.te .zrd-artwork-preview > div > label input[type=file] {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+}
+.te .zrd-crop { gap: 5px }
+.te .zrd-crop label { grid-template-columns: minmax(0,6.4rem) minmax(0,1fr); align-items: center; font-size: .88rem }
+.te .te-group input[type="range"] { padding: 0 }
+.te .te-history { margin-block: 4px; padding-left: 0; color: var(--text) }
+.te .te-entry { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px }
+.te .zrd-metadata code { font-size: .78rem; word-break: break-all }
+.te .te-footer { border-top: 1px solid var(--border); max-height: 43vh; overflow-y: auto }
+.te .te-footer p { margin-bottom: 8px; font-size: .88rem }
+.te .te-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px }
+.te .te-actions button { padding: 5px 12px }
+.te .te-actions .ghost:first-child { margin-right: auto }
+.te .te-help p { color: var(--muted); line-height: 1.35; margin-bottom: 6px }
+.te .te-actions.te-publish {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-auto-rows: minmax(44px,auto);
+}
+.te .te-actions.te-publish button {
+  min-width: 0; width: 100%; min-height: 44px; height: auto; margin: 0; padding: 7px;
+  white-space: normal; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere; order: 0;
+}
+.te .te-actions.te-publish button:nth-child(3):enabled:not(.primary) { background: var(--raised) }
+.te .te-actions.te-publish button:disabled { color: var(--muted); background: var(--raised); opacity: .8 }
+.te .te-notice button { color: var(--accent); padding-inline: 0 }
+@media (max-height: 480px) {
+  .te[open] { overflow-y: auto; overscroll-behavior: contain }
+  .te .te-scroll, .te .te-footer { overflow: visible; flex: none; max-height: none }
+}
+.te-queue { display: grid; min-width: 0; gap: 12px; overflow-wrap: anywhere }
+.te-queue > button { justify-self: start; height: auto; min-height: 44px; white-space: normal }
+.te-queue summary { padding-block: 10px; cursor: pointer; color: var(--accent) }
+.te-queue .zrd-metadata code { word-break: break-all }
+.te-queue .tr-panel { min-width: 0; max-width: 100% }
+.te-queue .tr-actions button { max-width: 100%; height: auto; min-height: 44px; white-space: normal }
+@media (max-width: 650px) {
+  .mz .te-pencil { top: 2px; right: 2px }
+  .te-launch { grid-column: 1 / -1; order: 0 }
+  .mz .mz-body .te-launch + p { grid-column: 1 / -1 }
+}
+@media (max-width: 470px) {
+  .te .te-header, .te .te-footer, .te .te-scroll { padding: 12px }
+  .te .te-header small { font-size: .69rem }
+  .te .te-header h2 { font-size: 1.14rem }
+  .te .zrd-artwork-preview { grid-template-columns: minmax(0,1fr) }
+  .te .zrd-artwork-preview .zrd-art, .te .zrd-artwork-preview canvas { width: min(100%, 190px); margin-inline: auto }
+  .te .te-actions button { flex: 1 1 auto; font-size: .84rem; padding-inline: 8px }
+  .te .te-actions:not(.te-publish) button:first-child { order: 1 }
+  .te .te-actions:not(.te-publish) .primary { order: 2 }
+}

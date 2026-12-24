@@ -1,0 +1,10 @@
+.mz .zr-open-cover { border:0; padding:0; cursor:zoom-in; display:block }
+.mz.ap-main .mz-tabs { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center }
+.mz.ap-main .mz-tabs button:not(.ap-new) { font-size:clamp(16px,1.45vw,21px); min-height:44px; padding:4px 0 }
+.ap-layout>div { min-width:0 }
+@media (max-width:600px) {
+  .mz.ap-main .mz-tabs { display:grid; grid-template-columns:1fr 1fr; gap:5px 12px }
+  .mz.ap-main .mz-tabs button:not(.ap-new) { justify-content:flex-start }
+  .mz.ap-main .mz-tabs .ap-new { grid-column:span 2; justify-self:start; margin:4px 0; border-radius:22px; padding:6px 14px; width:auto }
+  .mz.ap-main .mz-tabs .ap-new span { display:inline }
+}

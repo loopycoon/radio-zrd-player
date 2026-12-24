@@ -1,0 +1,97 @@
+.test-link { border: 1px solid var(--border); color: var(--text) }
+.test-link[aria-pressed=true] { color: var(--accent) }
+.radio-test .heading h1 { margin: 8px 0 12px }
+.radio-test { padding-bottom: 36px }
+.first-now { margin: 20px 0; overflow-wrap: anywhere }
+.first-now h2 { margin: 6px 0; font-size: clamp(1.35rem,4vw,1.8rem) }
+.first-now p { font-size: .88rem }
+.radio-current { display: flex; align-items: center; gap: 14px; margin-block: 10px }
+.radio-current > div { min-width: 0 }
+.radio-current > strong { min-width: 0; overflow-wrap: anywhere }
+.radio-current .zrd-art { width: clamp(72px,21vw,104px); flex-shrink: 0; aspect-ratio: 1 }
+.radio-current nav { display: flex; flex-wrap: wrap; column-gap: 18px }
+.radio-current nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent) }
+.lab-layout { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 20px; align-items: start }
+.lab-layout .settings { padding: clamp(16px,3vw,26px) }
+.radio-listener .lab-layout { grid-template-columns: minmax(0, 620px); justify-content: center }
+.radio-listener .heading { max-width: 620px; margin-inline: auto }
+.radio-listener .lab-play .primary { flex: 1 }
+.lab-layout [role=status] { color: var(--muted); font-size: .9rem }
+.lab-alert { margin: 16px 0; border-left: 3px solid var(--accent); padding: 14px 18px; background: var(--raised); color: var(--text) }
+.lab-alert code { display: block; color: var(--accent); margin: 12px 0; overflow-wrap: anywhere }
+.lab-alert a { display: block; color: var(--text); padding-block: 6px }
+.lab-alert .ghost { padding-left: 0 }
+.lab-stations { display: flex; padding: 4px; background: var(--bg); border-radius: 12px }
+.lab-stations button { flex: 1; border-radius: 9px; font-size: .95rem; color: var(--muted) }
+.lab-stations button[aria-pressed=true] { background: #293222; color: var(--accent) }
+.lab-layout .lab-stations { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(132px,100%),1fr)); gap: 4px }
+.lab-layout .lab-stations button, .lab-feedback h2, .lab-feedback p, .lab-mini button,
+.lab-server details button { overflow-wrap: anywhere }
+.lab-spectrum { display: grid; align-content: center; justify-items: center; margin: 18px 0; padding: 14px;
+  min-height: 180px; border-radius: 10px; background: var(--bg); color: var(--muted) }
+.lab-spectrum > svg[role=img] { width: 100%; fill: var(--accent); border-bottom: 1px solid var(--border);
+  background: repeating-linear-gradient(0deg, #34383e80 0 1px, transparent 1px 25%) }
+.lab-spectrum .row { width: 100%; margin-top: 6px }
+.lab-spectrum em { font: .73rem ui-monospace, monospace }
+.lab-peak { font-size: .92rem }
+.lab-peak strong { white-space: nowrap; font-size: 1.04rem; font-variant-numeric: tabular-nums }
+.lab-server dl div { gap: 10px 24px; padding: 12px 0 }
+.lab-server dd { font-family: ui-monospace, monospace; color: var(--accent) }
+.lab-server p { font-size: .9rem }
+.heard-card { overflow-wrap: anywhere }
+.heard-card strong { display: block; margin: 0 0 14px; font-size: 1.1rem }
+.heard-card .primary { width: 100% }
+.lab-server code, .lab-feedback code { display: block; overflow-wrap: anywhere; font-size: .82rem; margin-top: 6px; color: var(--muted) }
+.lab-server h2:not(:first-child) { margin: 20px 0 12px; border-top: 1px solid var(--border); padding-top: 18px }
+.lab-server details, .lab-feedback details { margin-top: 12px; max-height: 220px; overflow: auto }
+.lab-server summary, .lab-feedback summary { cursor: pointer; color: var(--accent); padding-block: 10px }
+.lab-server details button { width: 100%; justify-content: flex-start }
+.lab-feedback p { margin: 12px 0 }
+.lab-feedback .row { flex-wrap: wrap }
+.lab-feedback [role=alert] { color: var(--error) }
+.lab-play { margin-top: 20px }
+.lab-play label { display: flex; align-items: center; min-width: 0; gap: 7px }
+.lab-play label svg { color: var(--muted); flex: none }
+.lab-play input { accent-color: var(--accent); min-width: 48px; max-width: 136px; width: 20vw; cursor: pointer; min-height: 40px }
+.lab-mini { position: sticky; bottom: 0; display: flex; justify-content: center; padding: 8px 12px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom)); gap: 10px; background: var(--raised); border-top: 1px solid var(--border) }
+.lab-mini button { color: var(--text); font-size: .85rem }
+.lab-mini button svg { color: var(--accent) }
+.lab-mini .zrd-art-cover, .zr-recent-track .zrd-art-cover {
+  width: 40px; flex: 0 0 40px; height: auto; border-radius: 7px
+}
+.zr-mini-title { min-width: 0; text-overflow: ellipsis; white-space: nowrap; overflow: hidden }
+.zr-recent { list-style: none; margin: 0; padding: 0 }
+.zr-recent-track { display: flex; align-items: center; gap: 10px; padding-block: 6px; text-align: left }
+.zr-recent-track > span:last-child { min-width: 0; overflow-wrap: anywhere }
+@media (max-width: 800px) {
+  .lab-layout { grid-template-columns: minmax(0,1fr) }
+  .radio-test .heading { margin-bottom: 18px }
+  .radio-test .heading h1 { font-size: 2rem }
+  .lab-spectrum { min-height: 130px }
+}
+@media (max-width: 490px) {
+  header .shell:has(.test-link) { flex-wrap: wrap; height: auto; padding-block: 10px; gap: 6px 12px }
+  header .shell:has(.test-link) .spacer { flex-basis: 100%; height: 0 }
+  header .shell:has(.test-link) .ghost { padding: 0 12px; min-height: 38px }
+  .lab-mini { justify-content: space-between; gap: 2px; padding-inline: 8px }
+  .lab-mini .ghost { padding-inline: 8px }
+  .lab-stations button { font-size: .85rem; gap: 5px }
+  .lab-play .primary { padding: 0 12px }
+}
+.zr-personal { display: grid; gap: 16px; max-width: 760px }
+.zr-personal > button:first-child { justify-self: start }
+.zr-filters { display: grid; gap: 12px; grid-template-columns: repeat(2,minmax(0,1fr)) }
+.zr-filters label, .zr-personal details label { display: grid; gap: 4px; min-width: 0 }
+.zr-filters input, .zr-filters select, .zr-personal details input {
+  min-width: 0; width: 100%; min-height: 44px; padding: 8px; color: var(--text); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 8px
+}
+.zr-wide { grid-column: 1 / -1 }
+.zr-queue { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px }
+.zr-queue li { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center;
+  gap: 12px; padding: 8px 0; border-top: 1px solid var(--border) }
+.zr-queue li p { margin: 0; overflow-wrap: anywhere }
+.zr-personal audio { width: 100% }
+.zr-personal audio[hidden] { display: none }
+@media(max-width: 450px) { .zr-filters { grid-template-columns: minmax(0,1fr) } }
