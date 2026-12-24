@@ -1,0 +1,25 @@
+.shell.zr-cab,.shell.zr-gate{padding-block:22px 32px;overflow-wrap:anywhere}
+.zr-cab>h1{margin-bottom:18px}
+.zr-cab h2{margin-bottom:12px}
+.zr-cab-grid>section>p{margin-bottom:10px}
+.zr-cab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:16px;align-items:start}
+.zr-cab-grid>section,.zr-gate{padding:20px;border:1px solid #34383d;background:#1b1e21;border-radius:20px;min-width:0}
+.zr-cab-grid h2{display:flex;align-items:center;gap:12px;font-size:21px;letter-spacing:-.025em}
+.zr-cab-grid h2 svg{color:#bdff38;flex-shrink:0}
+.zr-cab-artist h2 span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zr-cab-mine{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 14px;
+  background:var(--accent);color:#101310;border-radius:13px;font-weight:750;text-decoration:none;margin-block:6px 12px}
+.zr-cab .zr-cab-roles{margin:0 0 6px;color:var(--muted);font-size:.92rem}
+.zr-cab .zr-cab-roles summary{min-height:40px}
+@media(max-width:390px){
+  .zr-cab-grid>section{padding:16px}
+  .zr-cab-grid h2{gap:8px;font-size:1.13rem}
+}
+.zr-cab-version{margin-left:auto;flex:none;white-space:nowrap;color:#c1fd45;background:#c1fd4510;border:1px solid #c1fd4545;border-radius:8px;padding:4px 7px;font-size:12px;line-height:1.2;font-weight:700;letter-spacing:.05em}
+.zr-cab-version code{display:block;text-align:center;margin-top:2px;color:#ced4c3;font:11px/1.25 monospace;letter-spacing:0}
+.zr-cab-links a{color:#f0f1f3;display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid #ffffff14;min-height:50px;text-decoration:none;padding:9px 0}
+.zr-cab-links a svg{color:#a3a9b1;flex-shrink:0}
+.zr-cab-links a:hover,.zr-cab-links a:focus-visible{color:#c1fd45}
+.zr-cab p,.zr-gate p{line-height:1.5;color:#bac0c4}
+.zr-cab details{margin:18px 0}
+.zr-cab summary{cursor:pointer;padding-block:10px}

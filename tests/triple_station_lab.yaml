@@ -1,0 +1,66 @@
+# Overlay for tests/live_lab.yaml. No open ports, no real Telegram credentials.
+services:
+  db:
+    networks: [live, release-air, ai-air]
+  scheduler:
+    environment:
+      ZRD_SPLIT_STATIONS: "1"
+    command: ["python", "-u", "-m", "tests.triple_station_lab"]
+    volumes: ["${ZRD_CC0_PATH:-../.tmp/rights/boundary/test.mp3}:/input.mp3:ro"]
+  redis-release:
+    extends: {file: ../infra/live/release.yaml, service: redis-release}
+    restart: "no"
+  icecast-release:
+    extends: {file: ../infra/live/release.yaml, service: icecast-release}
+    image: zrd-p0:local
+    restart: "no"
+    logging: {driver: local}
+    volumes: ["../services:/app/services:ro"]
+  liquidsoap-release:
+    extends: {file: ../infra/live/release.yaml, service: liquidsoap-release}
+    restart: "no"
+    pull_policy: never
+    volumes: ["../infra/live/main.liq:/main.liq:ro"]
+    logging: {driver: local}
+  scheduler-release:
+    image: zrd-p0:local
+    pull_policy: never
+    networks:
+      release-air: {aliases: [scheduler]}
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp:size=64m,noexec,nodev,nosuid"]
+    restart: "no"
+    command: ["python", "-u", "-m", "tests.triple_station_lab"]
+    environment:
+      ZRD_TEST_DSN: postgresql+psycopg://zrd:local-disposable@db/zrd_lab
+      ZRD_STATION_ID: release
+      ZRD_SPLIT_STATIONS: "1"
+    volumes:
+      - release-redis:/run/zrd-redis:ro
+      - release-audio:/air
+      - ../services:/app/services:ro
+      - ../migrations:/app/migrations:ro
+      - ../config:/app/config:ro
+      - ../tests:/app/tests:ro
+      - ${ZRD_CC0_PATH:-../.tmp/rights/boundary/test.mp3}:/input.mp3:ro
+    depends_on:
+      scheduler: {condition: service_healthy}
+      redis-release: {condition: service_healthy}
+      icecast-release: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-m", "services.radio.live", "health"]
+      interval: 2s
+      timeout: 4s
+      retries: 12
+networks:
+  release-air: {internal: true}
+volumes:
+  release-redis:
+    driver_opts: {type: tmpfs, device: tmpfs, o: "size=1m,uid=10001,gid=10001,mode=0700,noexec,nodev,nosuid"}
+  release-auth:
+    driver_opts: {type: tmpfs, device: tmpfs, o: "size=1m,uid=10001,gid=10001,mode=0750,noexec,nodev,nosuid"}
+  release-audio:
+    driver_opts: {type: tmpfs, device: tmpfs, o: "size=48m,uid=10001,gid=10001,mode=0750,noexec,nodev,nosuid"}

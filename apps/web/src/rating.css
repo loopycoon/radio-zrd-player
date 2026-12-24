@@ -1,0 +1,12 @@
+.vote-box, .vote-fields, .vote-fields label {display:grid; min-width:0; gap:.55rem; overflow-wrap:anywhere}
+.vote-box {margin-block:.9rem; color:inherit; text-align:left}
+.vote-box .vote-row {display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; min-width:0}
+.vote-box .vote-row > button {min-height:44px; max-width:100%; display:inline-flex; align-items:center; justify-content:center; gap:.4rem; font:inherit; padding:.55rem .85rem; height:auto; width:auto}
+.vote-box .vote-row > button:not(.primary) {background:#202421; color:#e9ebec; border:1px solid #393f3c; border-radius:24px}
+.vote-box .vote-row > button[aria-pressed=true] {border-color:#bdf747; color:#c9fa61}
+.vote-box .vote-row > button:disabled {opacity:.55}
+.vote-box p,.vote-fields p {margin:0; font-size:.95rem}
+.vote-box small,.vote-fields small {font-size:.85rem; color:#b6bfc6}
+.vote-fields select,.vote-fields textarea {width:100%; min-width:0; max-width:100%; padding:.8rem; font:inherit; border:1px solid #404746; border-radius:12px; background:#111413; color:#f2f5f2; box-sizing:border-box}
+.vote-fields textarea {resize:vertical; min-height:6rem; text-align:left}
+.vote-source {padding:.8rem; border-left:2px solid #bdf747; max-height:10rem; overflow-y:auto; white-space:pre-wrap}

@@ -1,0 +1,65 @@
+name: zrd-local
+on: [push, pull_request, workflow_dispatch]
+concurrency:
+  group: zrd-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  prototype:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Repository hygiene and full history
+        run: |
+          python3 scripts/audit-source.py
+          python3 scripts/check-owner-release.py
+          docker run --rm --network none --read-only --tmpfs /tmp --cap-drop ALL \
+            -v "$PWD:/src:ro" -w /src -e GIT_CONFIG_COUNT=1 \
+            -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src \
+            zricethezav/gitleaks@sha256:e1b35e12a8c6fa8901f060459cfb6b2fc4c484d3afbe3b029733a3bbfab07055 \
+            git --redact=100 --no-banner --log-opts=--all /src
+      - name: Validate Compose and staging configuration
+        run: |
+          docker compose --profile radio config --quiet
+          checks=$(mktemp -d "$RUNNER_TEMP/zrd-ci.XXXXXXXX")
+          touch "$checks"/{postgres,telegram,api,owner,runtime,migration,closed}.env "$checks/telegram-token" "$checks/verified-invites"
+          ZRD_RELEASE=check docker compose -f infra/telegram-relay.yaml config --quiet
+          sed "s|/etc/radio-zrd/|$checks/|g" infra/staging.yaml > "$checks/staging.yaml"
+          ZRD_RELEASE=check docker compose --project-directory "$PWD/infra" -f "$checks/staging.yaml" --profile maintenance config --quiet
+          sed "s|/etc/radio-zrd/|$checks/|g" infra/live/compose.yaml > "$checks/live.yaml"
+          ZRD_RELEASE=check docker compose --project-directory "$PWD/infra" -f "$checks/staging.yaml" -f "$checks/live.yaml" --profile maintenance config --quiet
+      - name: TypeScript, Vitest and Vite
+        run: |
+          docker run --rm -v "$PWD/apps/web:/web:ro" -w /work \
+            node:22.15.0-bookworm-slim@sha256:557e52a0fcb928ee113df7e1fb5d4f60c1341dbda53f55e3d815ca10807efdce \
+            sh -ec 'cp -R /web/. . && npm ci --no-audit --no-fund && npm test && npm run build'
+      - name: Ruff, pytest, migrations, security and permissions
+        run: |
+          docker compose build test
+          docker compose run --rm test
+          python3 infra/ops/check-local.py
+      - name: Exercise limited runtime and migration roles on disposable PostgreSQL
+        run: |
+          docker compose -p zrd-permission-e2e run -T --rm --pull never -e ZRD_RUNTIME_PERMISSIONS_TEST=1 test python -m pytest -q tests/permissions_runtime.py
+      - name: Build deployable image without demo entry points
+        run: |
+          docker build -f infra/Dockerfile --target staging -t zrd-staging:check .
+          docker run --rm --network none zrd-staging:check sh -ec 'test ! -e tests && test -f apps/web/dist/index.html'
+      - name: Dependency audit
+        run: |
+          npm audit --prefix apps/web --audit-level=high
+          python3 -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/pip" install pip-audit==2.9.0
+          "$RUNNER_TEMP/audit/bin/pip-audit" --no-deps --disable-pip -r infra/requirements.lock.txt
+      - name: Record tested revision
+        if: always()
+        run: echo "Tested commit $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        run: |
+          docker compose -p zrd-permission-e2e down
+          docker compose down

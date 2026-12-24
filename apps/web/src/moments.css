@@ -1,0 +1,52 @@
+.mm-discussion,.mm-thread,.mm-entry,.mm-pref{min-width:0;display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr);text-align:left;font-size:14px;overflow-wrap:anywhere}
+.mm-discussion{width:100%;padding-block:12px;color:#f6f7f5;--mm-lime:#c0f84d}
+.mm-discussion button,.mm-discussion a{display:inline-flex;align-items:center;justify-content:center;gap:6px;max-width:100%;width:auto;min-height:38px;padding:6px 9px;border:0;background:none;color:inherit;border-radius:18px;font:inherit;cursor:pointer;line-height:1.25}
+.mm-discussion button:disabled{cursor:default;opacity:.55}
+.mm-discussion :is(a,button):not(:disabled):hover,.mm-discussion button[aria-pressed=true]{color:var(--mm-lime);background:#292e30}
+.mm-discussion .mm-compose,.mm-discussion .mm-time,.mm-discussion .mm-clock button{color:var(--mm-lime)}
+.mm-discussion .mm-compose{background:#242a1d}
+.mm-discussion .mm-head{font-size:16px;font-weight:750;padding-inline-start:0;margin-right:auto}
+.mm-tools,.mm-entry header,.mm-entry header>span,.mm-clock,.mm-auto{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.mm-tools{color:#bdc2c7}
+.mm-tools input{max-width:9em}
+.mm-tools strong,.mm-discussion .mm-head{color:#f3f6f7}
+.mm-discussion small,.mm-clock{font-size:12px;color:#afb5bc}
+.mm-pref fieldset{margin:0;padding:0;border:0;min-width:0}
+.mm-pref .ap-switch{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;min-height:42px}
+.mm-pref .ap-switch input{flex-shrink:0}
+.mm-emoji{display:flex;overflow-x:auto;gap:3px;scrollbar-width:none;overscroll-behavior-x:contain}
+.mm-emoji::-webkit-scrollbar{display:none}
+@media(pointer:fine){.mm-emoji{flex-wrap:wrap}}
+.mm-emoji button{flex:0 0 40px;font-size:19px;padding:4px;min-height:42px;background:#202327}
+.mm-ticks{position:relative;margin-inline:22px;height:42px}
+.mm-ticks:empty{height:6px}
+.mm-ticks button{position:absolute;top:0;transform:translateX(-50%);gap:1px;min-width:34px;max-width:40px;height:36px;background:#222627;transition:background .2s;padding:3px;font-size:15px}
+.mm-ticks button.near{box-shadow:inset 0 0 0 1px var(--mm-lime);background:#414d29}
+.mm-dot{width:8px;height:8px;background:var(--mm-lime);border-radius:50%}
+.mm-ticks small{font-variant-numeric:tabular-nums;font-size:10px;color:white}
+.mm-graph{position:relative;display:grid;place-items:center;height:58px;isolation:isolate}
+.mm-graph svg,.mm-graph input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0}
+.mm-graph input{cursor:crosshair;opacity:0;touch-action:pan-y}
+.mm-graph:focus-within{outline:1px solid #96be45;outline-offset:2px}
+.mm-graph i{position:absolute;width:2px;height:100%;background:#fff}
+.mm-graph i.mm-now{width:1px;background:var(--mm-lime);pointer-events:none}
+.mm-clock{height:36px;justify-content:space-between;font-variant-numeric:tabular-nums}
+.mm-clock button{min-height:32px;padding:4px}
+.mm-entry,.mm-thread{border-top:1px solid #343639;padding:12px 0}
+.mm-entry{padding:10px 14px;letter-spacing:normal}
+.mm-entry small,.mm-discussion small{letter-spacing:normal;text-transform:none}
+.mm-entry header{gap:8px}
+.mm-entry header a,.mm-entry header button{padding:0}
+.mm-entry header b{font-size:11px;font-weight:600;color:var(--mm-lime)}
+.mm-entry .ap-face,.mm-toast .ap-face,.mm-ticks .ap-face{height:32px;width:32px;min-width:32px;font-size:12px;border-radius:50%;overflow:hidden}
+.mm-ticks .ap-face{width:20px;height:20px;min-width:20px;font-size:10px}
+.mm-entry .mm-tools{font-size:13px}
+.mm-copy{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.5}
+.mm-thread select{width:100%;height:42px;background:#222527;color:#e3e6e7;border-radius:10px;border:0;padding-inline:10px}
+.mm-auto{border-radius:16px;background:#202426;align-items:flex-start;flex-wrap:nowrap;animation:mm-toast 6.8s ease forwards}
+.mm-auto button.mm-toast{text-align:left;justify-content:flex-start;align-items:flex-start;min-width:0;flex:1}
+.mm-toast span{display:block}
+.mm-toast .mm-copy{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mm-auto strong{font-size:13px;color:var(--mm-lime)}
+@keyframes mm-toast{0%,100%{opacity:0}4%,94%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.mm-auto{animation:none}.mm-ticks button{transition:none}}

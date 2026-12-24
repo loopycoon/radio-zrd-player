@@ -1,0 +1,16 @@
+.lh-page {padding-block:22px 140px; max-width:860px; min-width:0; overflow-wrap:anywhere}
+.lh-page h1 {font-size:clamp(1.7rem,5vw,2.7rem); line-height:1.12; margin:1.15rem 0}
+.lh-page a {color:inherit;text-decoration:none}
+.lh-page>a,.lh-page nav,.lh-page .lh-actions,.lh-details,.lh-details span {display:flex; gap:.5rem; align-items:center; flex-wrap:wrap}
+.lh-page nav a {border-radius:25px; background:#202327; min-height:42px; padding:.6rem .9rem; display:inline-flex; align-items:center; color:#d8dadd}
+.lh-page nav a[aria-current] {color:#121615; background:#bdff38}
+.lh-page ol {list-style:none; padding:0; margin:1rem 0}
+.lh-page li {border-top:1px solid #35383b; padding:1rem 0; display:grid; gap:.8rem; min-width:0}
+.lh-title {display:grid; grid-template-columns:56px minmax(0,1fr); align-items:center; gap:1rem}
+.lh-title>a,.lh-title>a>span,.lh-title img {width:56px; height:56px; aspect-ratio:1; object-fit:cover; border-radius:12px}
+.lh-title strong {font-size:1.1rem}
+.lh-title>div>div,.lh-details {color:#b6bfc6; font-size:.9rem}
+.lh-details {gap:.6rem 1rem}
+.lh-page li p {white-space:pre-wrap; margin:0; line-height:1.45}
+.lh-page .lh-actions a {color:#c8ff66; padding:.65rem}
+.lh-page .lh-actions button {width:auto; min-height:44px}

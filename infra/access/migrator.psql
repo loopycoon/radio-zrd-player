@@ -1,0 +1,50 @@
+-- Once, from the pinned root installer. No application migration code runs in this session.
+BEGIN;
+SET LOCAL lock_timeout = '5s';
+SET LOCAL statement_timeout = '15s';
+SET LOCAL search_path = pg_catalog, public;
+LOCK TABLE public.alembic_version IN SHARE MODE;
+
+DO $precondition$
+BEGIN
+    IF current_database() <> 'zrd' OR session_user <> 'zrd'
+       OR (SELECT version_num FROM public.alembic_version) IS DISTINCT FROM '0008' THEN
+        RAISE EXCEPTION 'migrator: unexpected database or revision';
+    END IF;
+END
+$precondition$;
+
+CREATE ROLE zrd_ddl NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+CREATE ROLE zrd_migrator LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE
+    NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 1;
+GRANT zrd_ddl TO zrd_migrator WITH INHERIT FALSE, SET TRUE, ADMIN FALSE;
+GRANT CONNECT ON DATABASE zrd TO zrd_migrator;
+CREATE SCHEMA zrd_extensions AUTHORIZATION zrd;
+REVOKE ALL ON SCHEMA zrd_extensions FROM PUBLIC;
+GRANT USAGE, CREATE ON SCHEMA zrd_extensions TO zrd_ddl;
+GRANT USAGE ON SCHEMA zrd_extensions TO zrd_runtime, zrd_migrator;
+ALTER DEFAULT PRIVILEGES FOR ROLE zrd_ddl REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
+ALTER ROLE zrd_migrator IN DATABASE zrd SET search_path = zrd_extensions;
+
+-- A freshly salted verifier is passed as COPY data, never in the command line.
+CREATE TEMP TABLE bootstrap_verifier (value text NOT NULL) ON COMMIT DROP;
+COPY pg_temp.bootstrap_verifier FROM STDIN;
+@VERIFIER@
+\.
+DO $credential$
+DECLARE
+    verifier text;
+BEGIN
+    SELECT value INTO STRICT verifier FROM pg_temp.bootstrap_verifier;
+    IF has_database_privilege('zrd_ddl','zrd','CREATE')
+       OR has_database_privilege('zrd_migrator','zrd','CREATE')
+       OR has_schema_privilege('zrd_ddl','public','CREATE')
+       OR has_schema_privilege('zrd_migrator','public','CREATE')
+       OR verifier NOT LIKE 'SCRAM-SHA-256$%' THEN
+        RAISE EXCEPTION 'migrator: unsafe privileges or credential';
+    END IF;
+    EXECUTE format('ALTER ROLE zrd_migrator PASSWORD %L', verifier);
+END
+$credential$;
+COMMIT;
+SELECT 'migrator=ready';

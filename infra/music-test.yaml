@@ -1,0 +1,8 @@
+# Optional local input to the existing P0 source. Bind only the two approved CC0 excerpts.
+services:
+  broadcast:
+    environment:
+      ZRD_USE_MUSIC: "1"
+    volumes:
+      - ./.tmp/rights/clips/04.mp3:/clips/04.mp3:ro
+      - ./.tmp/rights/clips/19.mp3:/clips/19.mp3:ro

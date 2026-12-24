@@ -1,0 +1,121 @@
+# Additional, independent station. No replacement of any existing service or mount.
+x-isolated: &isolated
+  init: true
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 96
+  tmpfs: ["/tmp:size=48m,noexec,nodev,nosuid"]
+  logging:
+    driver: none
+
+services:
+  redis-ai:
+    <<: *isolated
+    image: redis:7.4-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    user: "10001:10001"
+    network_mode: none
+    mem_limit: 64m
+    working_dir: /tmp
+    tmpfs: ["/tmp:size=4m,noexec,nodev,nosuid", "/data:size=1m,noexec,nodev,nosuid"]
+    volumes: [ai-redis:/run/zrd-redis]
+    entrypoint: [redis-server]
+    command: ["--port", "0", "--unixsocket", "/run/zrd-redis/redis.sock", "--unixsocketperm", "600",
+              "--save", "", "--appendonly", "no", "--maxmemory", "16mb", "--maxmemory-policy", "noeviction"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-s", "/run/zrd-redis/redis.sock", "ping"]
+      interval: 5s
+      timeout: 2s
+      retries: 5
+  icecast-ai:
+    <<: *isolated
+    image: zrd-staging:${ZRD_RELEASE:?verified release required}
+    pull_policy: never
+    command: ["python", "-m", "services.radio.live", "icecast"]
+    mem_limit: 192m
+    networks:
+      live: {}
+      ai-air: {aliases: [icecast]}
+    volumes: [ai-auth:/auth]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8000),2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+  scheduler-ai:
+    <<: *isolated
+    image: zrd-staging:${ZRD_RELEASE:?verified release required}
+    pull_policy: never
+    command: ["python", "-m", "services.radio.live", "scheduler"]
+    mem_limit: 448m
+    networks:
+      private: {}
+      ai-air: {aliases: [scheduler]}
+    env_file:
+      - /etc/radio-zrd/runtime.env
+      - /etc/radio-zrd/telegram.env
+    environment:
+      ZRD_STATION_ID: ai
+      TELEGRAM_BOT_TOKEN_FILE: /run/secrets/telegram_token
+      TELEGRAM_PROXY_URL: unix:///run/zrd-telegram/api.sock
+    secrets: [telegram_token]
+    volumes:
+      - socket:/run/zrd-telegram:ro
+      - ${ZRD_AI_APP:?approved release required}/services:/app/services:ro
+      - ai-redis:/run/zrd-redis:ro
+      - ai-audio:/air
+    depends_on:
+      db:
+        condition: service_healthy
+      redis-ai:
+        condition: service_healthy
+      icecast-ai:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "services.radio.live", "health"]
+      interval: 10s
+      timeout: 4s
+      retries: 6
+  liquidsoap-ai:
+    <<: *isolated
+    image: savonet/liquidsoap-alpine:v2.4.7@sha256:fc9153b567ea95fa120e92bba2ef74aef978d1b7a384ef30076b346daa858a05
+    networks: [ai-air]
+    mem_limit: 640m
+    environment:
+      HOME: /tmp
+    group_add: ["10001"]
+    volumes:
+      - ai-audio:/air:ro
+      - ai-auth:/auth:ro
+      - ./live/main.liq:/main.liq:ro
+    entrypoint: ["liquidsoap"]
+    command: ["/main.liq"]
+    depends_on:
+      scheduler-ai:
+        condition: service_healthy
+      icecast-ai:
+        condition: service_healthy
+
+networks:
+  ai-air:
+    internal: true
+volumes:
+  ai-redis:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=1m,uid=10001,gid=10001,mode=0700,noexec,nodev,nosuid"
+  ai-auth:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=1m,uid=10001,gid=10001,mode=0750,noexec,nodev,nosuid"
+  ai-audio:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=48m,uid=10001,gid=10001,mode=0750,noexec,nodev,nosuid"

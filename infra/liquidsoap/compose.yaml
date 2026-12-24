@@ -1,0 +1,51 @@
+name: zrd-liquidsoap-lab
+x-isolated: &isolated
+  init: true
+  read_only: true
+  restart: "no"
+  networks: [probe]
+  tmpfs: ["/tmp:size=64m,noexec,nosuid,nodev"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 768m
+  pids_limit: 128
+
+services:
+  check:
+    <<: *isolated
+    image: zrd-p0:local
+    pull_policy: never
+    volumes:
+      - tones:/tones
+      - ./check.py:/app/check_liquid.py:ro
+    command: ["python", "/app/check_liquid.py"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pathlib import Path; exit(int(not Path('/tmp/ready').exists()))"]
+      interval: 1s
+      timeout: 2s
+      retries: 12
+  source:
+    <<: *isolated
+    image: savonet/liquidsoap-alpine:v2.4.7@sha256:fc9153b567ea95fa120e92bba2ef74aef978d1b7a384ef30076b346daa858a05
+    depends_on:
+      check:
+        condition: service_healthy
+    group_add: ["10001"]
+    environment:
+      HOME: /tmp
+    volumes:
+      - tones:/tones:ro
+      - ./test.liq:/test.liq:ro
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["liquidsoap --version && liquidsoap --check /test.liq && exec timeout 65 liquidsoap /test.liq"]
+
+networks:
+  probe:
+    internal: true
+volumes:
+  tones:
+    driver: local
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=8m,uid=10001,gid=10001,mode=0750,noexec,nodev,nosuid"

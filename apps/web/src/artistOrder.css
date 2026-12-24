@@ -1,0 +1,32 @@
+.ao-formats,.ao-album,.ao-order>div,.ao-order-list li { display:flex; align-items:center; gap:6px; flex-wrap:wrap }
+.ao-formats { margin:12px 0 }
+.ao-formats button { border:1px solid var(--border); border-radius:20px; min-height:40px; padding:0 13px; color:var(--muted) }
+.ao-formats [aria-pressed=true] { color:var(--accent); background:#293222; border-color:#465f29 }
+.ao-description { white-space:pre-line; overflow-wrap:anywhere }
+.ao-album { justify-content:space-between; font-size:.83rem; color:var(--muted) }
+.ao-order { margin:auto; padding:10px 16px; color:var(--text); background:var(--surface);
+  border:1px solid var(--border); border-radius:20px; max-width:min(560px,calc(100vw - 24px));
+  max-height:calc(100dvh - 44px); width:100%; overflow-wrap:anywhere }
+.ao-order[open] { display:flex; flex-direction:column; gap:12px }
+.ao-order::backdrop { background:#000a }
+.ao-order>div { justify-content:space-between; flex:none }
+.ao-order h2 { font-size:1.12rem }
+.ao-order p,.ao-order small { color:var(--muted); font-size:.87rem; display:block }
+.ao-order p[role=alert] { color:var(--error) }
+.ao-order-list { list-style:none; overflow:auto; overscroll-behavior:contain; padding:0; margin:0 }
+.ao-order-list li { padding:8px 0; border-bottom:1px solid var(--border) }
+.ao-order-list li>span { min-width:0; flex:1 }
+.ao-order-list button { font-size:.84rem; padding:0 5px; gap:2px }
+.ao-grip { cursor:grab; user-select:none; touch-action:none; min-width:40px; color:var(--muted) }
+.ao-grip:active { cursor:grabbing }
+[data-move-item][data-moving] { background:#2e3922 }
+[data-move-item][data-drop=before] { box-shadow:inset 0 3px var(--accent) }
+[data-move-item][data-drop=after] { box-shadow:inset 0 -3px var(--accent) }
+.mz-tracklist [data-move-item]>.ao-grip { float:right; margin-inline-start:8px }
+@media (max-width:480px) {
+ .ao-order-list li { display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) }
+ .ao-order-list li>span { grid-column:2 / 4 }
+ .ao-order-list li>.ao-grip { grid-row:1 / 3; align-self:stretch }
+ .ao-formats button { padding-inline:10px; font-size:.86rem }
+ .ao-order { padding-inline:10px }
+}

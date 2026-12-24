@@ -1,0 +1,76 @@
+# Isolated P1 backend, private host binding. Never use tests.demo here.
+name: zrd-staging
+services:
+  db:
+    image: postgres:16.11-bookworm@sha256:a2420e9555e2224583fe84d0bb3f0b967e69354ae3a0be55a9c14e251388c4eb
+    env_file: /etc/radio-zrd/postgres.env
+    networks: [private]
+    volumes: [database:/var/lib/postgresql/data]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zrd -d zrd"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  api:
+    image: zrd-staging:${ZRD_RELEASE:?local release tag required}
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+      target: staging
+    env_file:
+      - /etc/radio-zrd/telegram.env
+      - /etc/radio-zrd/owner.env
+      - /etc/radio-zrd/closed.env
+      - /etc/radio-zrd/runtime.env
+    environment:
+      TELEGRAM_PROXY_URL: unix:///run/zrd-telegram/api.sock
+      PUBLIC_BASE_URL: https://radio-zrd.example.invalid
+      TELEGRAM_BOT_TOKEN_FILE: /run/secrets/telegram_token
+      TELEGRAM_INVITES_FILE: /run/secrets/verified_invites
+    secrets: [telegram_token, verified_invites]
+    volumes:
+      - socket:/run/zrd-telegram:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    ports: ["127.0.0.1:18780:8000"]
+    networks: [private, ingress]
+    read_only: true
+    init: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 192
+    cpus: 2
+    mem_limit: 1g
+    tmpfs:
+      - /tmp:size=160m,noexec,nosuid,nodev
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  migration:
+    profiles: [maintenance]
+    image: zrd-staging:${ZRD_RELEASE:?local release tag required}
+    networks: [private]
+    cap_drop: [ALL]
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    env_file: /etc/radio-zrd/migration.env
+    command: ["python", "-m", "services.api.migrate"]
+networks:
+  private:
+    internal: true
+  ingress: {}
+volumes:
+  database: {}
+  socket:
+    external: true
+    name: zrd-telegram-socket
+secrets:
+  verified_invites:
+    file: /etc/radio-zrd/verified-invites
+  telegram_token:
+    file: /etc/radio-zrd/telegram-token

@@ -1,0 +1,30 @@
+.mz-release .mz-art {
+  flex: none;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+}
+.mz-release .mz-art > :is(.mz-cover, .zrd-art-cover) {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: inherit;
+}
+.mz-tracklist { width: 100%; margin: 6px 0; min-width: 0 }
+.mz-tracklist ol { padding-inline-start: 22px; margin: 0 }
+.mz-tracklist li { padding: 6px 0; overflow-wrap: anywhere }
+.mz-tracklist li::marker, .mz-release .mz-label { color: var(--muted) }
+.mz .mz-tracklist li > .mz-play {
+  position: static;
+  margin-inline-start: 8px;
+  vertical-align: middle;
+  min-height: 44px;
+  width: 44px;
+}
+.mz-tracklist li > .dim { display: block; font-size: .82rem }
+.mz-form .mz-tracklist { border: 1px solid var(--border); border-radius: 12px; padding: 10px }
+.mz-tracklist .mz-actions { gap: 4px }
+.mz-tracklist .mz-actions .ghost { min-height: 44px; padding-inline: 6px }
+.mz-tracklist .mz-choice { margin-block-start: 8px }
+.mz .mz-form :is(.mz-tracklist input, input[type=date]) { min-width: 0; max-width: 100% }

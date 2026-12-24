@@ -1,0 +1,38 @@
+.fa-body { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; min-width:0; overflow-wrap:anywhere; text-align:left }
+.fa-root { padding-block:24px 80px }
+.fa-body :is(p,h1,h2,h3,article,blockquote) { margin:0 }
+.fa-body p,.fa-body blockquote { white-space:pre-wrap; line-height:1.5; color:var(--text) }
+.fa-body blockquote { padding:10px 14px; border-left:2px solid var(--accent); color:var(--muted) }
+.fa-body small { font:inherit; font-size:13px; letter-spacing:normal; color:var(--muted) }
+.fa-body article { display:grid; gap:9px; grid-template-columns:minmax(0,1fr); padding:14px; border:1px solid var(--border) }
+.fa-body [role=alert] { color:var(--error) }
+.fa-body a,.fa-body button,.fa-open { display:inline-flex; align-items:center; gap:6px; min-height:42px;
+  padding:6px 10px; max-width:100%; font-size:14px; text-decoration:none; color:var(--text); white-space:normal }
+.fa-body button[aria-pressed=true],.fa-body a:hover { color:var(--accent); background:#292f23 }
+.fa-totals { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr)); gap:8px }
+.fa-totals span { display:flex; justify-content:space-between; gap:8px; padding:8px; background:var(--surface);
+  border-radius:8px; font-size:14px; color:var(--muted) }
+.fa-totals b { color:var(--accent); font-variant-numeric:tabular-nums }
+.fa-name,.fa-buttons,.fa-filters { display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0 }
+.fa-name .ap-face { height:32px; width:32px; flex:none; font-size:13px }
+.fa-body summary { cursor:pointer; padding:9px 0 }
+.fa-filters label { display:grid; gap:6px; flex:1 1 170px; min-width:0; color:var(--muted); font-size:13px }
+.fa-body :is(select,input[type=date],textarea) { display:block; width:100%; max-width:100%; min-width:0;
+  min-height:44px; border:1px solid var(--border); border-radius:11px; background:var(--bg); padding:8px; font-size:15px }
+.fa-body .fa-form,.fa-review,.fa-technical { display:grid; grid-template-columns:minmax(0,1fr); gap:14px;
+  min-inline-size:0; padding:0; margin:0; border:0 }
+.fa-form label { display:grid; gap:6px; min-width:0 }
+.fa-form details { padding:4px 12px; background:var(--surface); border:1px solid var(--border); border-radius:12px }
+.fa-form summary { color:var(--accent); font-weight:600 }
+.fa-technical { padding:4px 0 10px }
+.fa-form .fa-mark,.fa-body .fa-private { display:flex; align-items:center; gap:8px; color:var(--accent) }
+.fa-form .fa-mark { cursor:pointer; min-height:42px; font-size:14px }
+.fa-mark input { width:18px; height:18px; margin:0; accent-color:var(--accent) }
+.fa-form .fa-buttons button { flex:1 1 auto; justify-content:center; border:1px solid var(--border); border-radius:16px }
+.fa-form .fa-buttons button[aria-pressed=true] { border-color:var(--accent) }
+.fa-submit { width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap }
+.fa-submit small { flex:1 1 94px; color:var(--muted); font-size:13px; line-height:1.35 }
+.fa-submit button { margin-left:auto }
+.fa-review { gap:10px; margin-block:4px }
+.fa-review dt { font-weight:600; color:var(--muted); font-size:13px }
+.fa-review dd { margin:2px 0 0; line-height:1.45; white-space:pre-wrap }

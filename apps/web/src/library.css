@@ -1,0 +1,105 @@
+.lib-root { width:min(100%,850px); box-sizing:border-box; margin-inline:auto; padding:24px 16px; overflow-wrap:anywhere; min-width:0 }
+.lib-root h1 { font-size:clamp(1.65rem,5vw,2.5rem); letter-spacing:-.04em }
+.lib-root .lib-tabs,.lib-links,.lib-share,.lib-facts { display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px }
+.lib-full .lib-meta :is(strong,small) { white-space:normal; overflow-wrap:anywhere }
+.lib-description { white-space:pre-wrap }
+.lib-root :is(small,a),.lib-dialog small,.lib-paste,.lib-share { color:var(--muted) }
+.lib-by a,.lib-paste summary { color:var(--accent) }
+.lib-paste { padding-block:6px }
+.lib-paste summary { cursor:pointer; min-height:44px; align-content:center; font-weight:600 }
+.lib-share .ghost { padding-inline:0 }
+.lib-player .lib-tags { margin:4px 0 }
+.lib-facts { margin:8px 0 16px; font-size:.86rem }
+.lib-facts>span:not(.z-ai-mark) { padding:4px 9px; background:var(--raised); border-radius:16px }
+.lib-links { justify-content:space-between; margin-top:4px; font-size:.88rem }
+.lib-back { text-decoration:none; display:inline-flex; align-items:center; gap:5px; min-height:44px }
+.lib-public { margin-block:16px; min-width:0; width:100%; grid-column:1/-1 }
+.lib-public a,.lib-root .lib-title { text-decoration:none; font-size:1rem; color:var(--text) }
+.lib-public h2 { font-size:1.08rem }
+.lib-conditions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(182px,100%),1fr)); gap:14px; margin-block:14px }
+.lib-filter .lib-search { flex:1; background:var(--surface); padding-inline:10px 4px; border-radius:10px }
+.lib-filter .lib-search input { width:100%; min-height:44px }
+.lib-check { display:flex; align-items:center; min-height:44px; gap:10px; margin-block:6px; min-width:0 }
+.lib-check input[type=checkbox] { accent-color:var(--accent); width:20px; height:20px; flex:none }
+.lib-about,.lib-paste label { display:block; margin-top:12px }
+.lib-about textarea,.lib-paste :is(input,select),.lib-share input,.lib-conditions :is(input:not([type=checkbox]),select) {
+  border:1px solid var(--border); border-radius:10px; background:var(--bg); padding:8px 10px;
+  display:block; width:100%; color:var(--text); min-height:44px; margin-top:6px; font-size:1rem; resize:vertical }
+.lib-paste form { min-width:0 }
+.lib-tools>.ao-grip { touch-action:none; cursor:grab }
+@media(max-width:360px) {
+  .lib-root .lib-tools>.ao-grip { min-width:34px; width:34px }
+  .lib-title.lib-full { align-items:flex-start; flex-wrap:wrap }
+  .lib-full .lib-meta { flex-basis:calc(100% - 76px) }
+}
+.lib-root p,.lib-dialog p { line-height:1.5; color:var(--muted); margin-block:14px }
+.lib-root button,.lib-dialog button { max-width:100% }
+.lib-root button:disabled,.lib-dialog button:disabled { opacity:.52 }
+.lib-actions { display:inline-flex; flex:none; align-items:center; justify-content:center; vertical-align:middle }
+.lib-actions button,.lib-mini>button:not(.lib-label),.lib-tools>button:not(.ghost,.primary,.lib-label) {
+  display:inline-grid; place-content:center; padding:0; width:42px; min-width:42px; min-height:44px;
+  color:var(--muted); border-radius:50%; border:none; background:transparent }
+.lib-actions button:hover,.lib-tools button:hover,
+.lib-actions button[aria-pressed=true],.lib-tools button[aria-pressed=true] { color:var(--accent) }
+.lib-root .primary:hover { color:#141908 }
+.lib-toast { position:fixed; z-index:11; inset:auto 10px calc(var(--dock,0px) + 80px);
+  margin:auto; max-width:440px; padding:12px 18px; background:var(--raised); border:1px solid var(--border);
+  border-radius:12px; color:var(--text); font-size:.92rem; text-align:center; pointer-events:none }
+.lib-tabs,.lib-tools,.lib-label,.lib-mini,.lib-search { display:flex; align-items:center; min-width:0; gap:8px }
+.lib-tabs { border-bottom:1px solid var(--border); margin:12px 0 20px; gap:18px }
+.lib-tabs button { color:var(--muted); border-radius:0; padding:0; border-bottom:2px solid transparent }
+.lib-tabs button[aria-pressed=true] { color:var(--accent); border-color:currentColor }
+.lib-tools { justify-content:space-between; gap:2px }
+.lib-root>.lib-tools { justify-content:flex-start; flex-wrap:wrap; margin-block:12px }
+.lib-tools a,.lib-player a { color:var(--muted); text-decoration:none; overflow-wrap:anywhere }
+.lib-tools a:hover,.lib-player a:hover { color:var(--accent) }
+.lib-label { justify-content:flex-start; flex:1; text-align:left; width:100%; padding:8px 0; gap:12px }
+.lib-label>.zrd-art-cover { width:46px; height:46px; flex:none }
+.lib-label .lib-meta { display:flex; flex-direction:column; min-width:0; flex:1; gap:2px }
+.lib-meta strong,.lib-meta small { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block }
+.lib-meta small { color:var(--muted); font-weight:400 }
+.lib-title,.lib-line { border-bottom:1px solid var(--border); padding:10px 0 }
+.lib-title>.zrd-art-cover { width:60px; height:60px }
+.lib-line .lib-tools:last-child { justify-content:flex-end }
+.lib-line .lib-tools:last-child a { margin-right:auto; font-size:.85rem; padding:4px 0 }
+.lib-dialog { max-width:none; max-height:none; margin:auto; width:min(520px,calc(100vw - 24px));
+  --lib-safe:max(14px,env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px),
+    var(--tg-content-safe-area-inset-top,0px),var(--tg-content-safe-area-inset-bottom,0px));
+  max-height:calc(100dvh - 2 * var(--lib-safe) - 8px); border:1px solid var(--border); background:var(--surface); color:var(--text);
+  overflow-wrap:anywhere; border-radius:22px; padding:0; box-shadow:0 12px 48px #0008 }
+.lib-dialog[open] { display:flex; flex-direction:column }
+.lib-dialog::backdrop { background:#000b }
+.lib-dialog>.lib-tools { padding:10px 16px; flex:none }
+.lib-dialog h2 { font-size:1.16rem; letter-spacing:-.03em }
+.lib-dialog>.lib-tools:first-child { border-bottom:1px solid var(--border) }
+.lib-dialog>.lib-tools:last-child { border-top:1px solid var(--border); flex-wrap:wrap }
+.lib-dialog>p { padding-inline:16px }
+.lib-dialog p[role=alert] { color:var(--error) }
+.lib-scroll { padding:14px 16px; overscroll-behavior:contain; overflow:auto }
+.lib-scroll>label:not(.lib-label) input:not([type=checkbox]) {
+  display:block; border:1px solid var(--border); background:var(--bg); width:100%; min-height:44px;
+  border-radius:10px; padding:8px 12px; margin-top:6px }
+.lib-dialog input { accent-color:var(--accent) }
+.lib-label input[type=checkbox] { width:44px; height:26px; flex:none }
+.lib-mini { position:fixed; z-index:5; inset:auto 0 var(--dock,0px); padding:6px max(10px, (100vw - 720px)/2);
+  background:var(--surface); border-top:1px solid var(--border); gap:2px }
+body:has(.lib-mini) { padding-bottom:calc(var(--dock,0px) + 78px) }
+.lib-tools button.lib-play:not(.primary,.ghost,.lib-label),.lib-mini button.lib-play:not(.lib-label) {
+  background:var(--accent); color:#141908; min-width:44px; min-height:44px }
+.lib-player>.lib-scroll>.zrd-art-cover { width:min(100%,38dvh); margin:0 auto 16px; border-radius:18px }
+.lib-player .lib-tools>a { font-size:1.2rem; font-weight:bold; color:var(--text) }
+.lib-player>.lib-scroll>input[type=range] { width:100%; margin:0; padding:0; height:26px }
+.lib-player small { color:var(--muted); font-variant-numeric:tabular-nums }
+.lib-player .lib-tools:has(.lib-play) { margin:8px 0 16px }
+@media(max-width:470px) {
+  .lib-dialog .zrd-artwork-preview { grid-template-columns:minmax(0,1fr) }
+  .lib-dialog .zrd-artwork-preview :is(.zrd-art,canvas) { width:min(100%,160px); margin-inline:auto }
+}
+@media(max-width:385px) {
+  .lib-mini .lib-label>.zrd-art-cover { display:none }
+  .lib-tabs { gap:12px; font-size:.88rem }
+  .lib-dialog .lib-scroll { padding:12px }
+  .lib-title { gap:4px }
+  .lib-label { gap:6px }
+  .lib-dialog .lib-tools { padding-inline:10px }
+}

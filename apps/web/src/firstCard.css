@@ -1,0 +1,29 @@
+.zr-first { width:min(100%,640px); margin:auto; padding:22px clamp(16px,4vw,32px) calc(36px + env(safe-area-inset-bottom)); display:grid; gap:18px }
+.zr-first > *, .zr-careers > * { min-width:0 }
+.zr-first-top, .zr-careers h2, .zr-listener-choice { display:flex; gap:12px; align-items:center }
+.zr-first-top { justify-content:space-between }
+.zr-first-top button { overflow-wrap:anywhere; max-width:62% }
+.zr-first .ap-id { overflow-wrap:anywhere }
+.zr-first [role=alert] { color:var(--error) }
+.zr-listener-choice, .zr-careers { border:1px solid var(--border); border-radius:20px; background:var(--surface); padding:18px; text-align:left }
+.zr-listener-choice { justify-content:flex-start; font-size:1.13rem }
+.zr-listener-choice > svg,.zr-careers h2 svg { color:var(--accent) }
+.zr-listener-choice span { flex:1 }
+.zr-listener-choice em { display:block; font-weight:400; margin-top:4px; line-height:1.45 }
+.zr-careers, .zr-specialty { display:grid; gap:12px }
+.zr-careers h2 { font-size:1.23rem }
+.zr-careers p { font-size:.94rem }
+.zr-career-list { display:grid; max-height:min(34dvh,314px); overflow:auto; overscroll-behavior:contain; border-block:1px solid var(--border) }
+.zr-career-list button { justify-content:space-between; text-align:left; padding:10px 8px; overflow-wrap:anywhere }
+.zr-career-list button[aria-pressed=true],.zr-picks button { color:var(--accent); background:#b9f64a12 }
+.zr-picks { display:flex; flex-wrap:wrap; gap:6px }
+.zr-picks button { padding:6px 12px; border-radius:12px; font-size:.9rem; overflow-wrap:anywhere }
+.zr-first .primary { width:100% }
+.zr-first .ap-main { display:grid; gap:16px; --ap-border:var(--border) }
+.ap-section .zr-specialty, .ap-bio .zr-specialty { margin:10px 0; min-width:0; border:1px solid var(--border); border-radius:16px; padding:16px; background:var(--bg); overflow-wrap:anywhere }
+.zr-specialty h3,.zr-specialty legend { font-size:1.05rem; font-weight:700; color:var(--accent); margin:0; max-width:100% }
+.ap-section .zr-specialty legend { padding:0 5px }
+@media(max-width:380px) {
+  .zr-first { padding-inline:12px }
+  .zr-listener-choice,.zr-careers,.ap-section .zr-specialty { padding:12px }
+}

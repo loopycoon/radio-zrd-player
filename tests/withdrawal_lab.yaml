@@ -1,0 +1,5 @@
+services:
+  scheduler:
+    command: ["python", "-u", "-m", "tests.withdrawal_lab"]
+  scheduler-ai:
+    command: ["python", "-u", "-m", "tests.withdrawal_lab"]
