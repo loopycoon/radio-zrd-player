@@ -54,7 +54,7 @@ def bot(monkeypatch, *replies):
     return events
 
 
-@pytest.mark.parametrize("text", ["/start", "/start@Radio_ZRD_Bot", "/start test"])
+@pytest.mark.parametrize("text", ["/start", f"/start@{IDENTITY['username'].upper()}", "/start test"])
 def test_private_start(text, tmp_path, monkeypatch):
     events = bot(monkeypatch, IDENTITY, HOOK, [command(text=text)], {"message_id": 1}, {})
     assert start.run(TOKEN, tmp_path) == "webhook_active_or_unknown"

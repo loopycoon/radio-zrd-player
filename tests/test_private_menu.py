@@ -25,13 +25,13 @@ class PrivateMenuTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("private_menu", SOURCE)
         self.module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(self.module)
-        self.identity = {"id": 123456, "username": "Radio_Zrd_Bot", "is_bot": True}
         self.binding = {"bot": "radio_zrd_example_bot", "owner": str(OWNER), "admin": str(ADMIN)}
+        self.identity = {"id": 123456, "username": self.binding["bot"].upper(), "is_bot": True}
         self.env = {"TELEGRAM_BOT_TOKEN": TOKEN}
         self.buttons = {OWNER: {"type": "default"}, ADMIN: OTHER}
         self.events = []
         self.connections = []
-        self.fail = {}
+        self.failures = {}
         self.confirmation = "MENU"
         self.module.os = SimpleNamespace(isatty=lambda fd: True)
         self.module.getpass = SimpleNamespace(getpass=self.confirm,
@@ -63,7 +63,7 @@ class PrivateMenuTests(unittest.TestCase):
         chat = int(fields["chat_id"][0]) if "chat_id" in fields else None
         key = (method, chat)
         self.events.append(key)
-        failure = self.fail.get((*key, self.events.count(key)))
+        failure = self.failures.get((*key, self.events.count(key)))
         if isinstance(failure, BaseException):
             raise failure
         if isinstance(failure, int):
@@ -163,7 +163,7 @@ class PrivateMenuTests(unittest.TestCase):
         self.assertEqual(self.events, [("getMe", None)] * 3)
 
     def test_start_hint_before_any_confirmation_or_write(self):
-        self.fail[GET, ADMIN, 1] = 400
+        self.failures[GET, ADMIN, 1] = 400
         self.assertIn("/start", self.run_menu(2))
         self.assertEqual(self.events, [("getMe", None), (GET, OWNER), (GET, ADMIN)])
 
@@ -172,12 +172,12 @@ class PrivateMenuTests(unittest.TestCase):
                         b'{"ok":true,"result":{"type":"default"}}' + b" " * self.module.LIMIT,
                         b'{"ok":true,"result":{"type":"web_app"}}', OSError("do-not-show")):
             self.events.clear()
-            self.fail[GET, ADMIN, 1] = failure
+            self.failures[GET, ADMIN, 1] = failure
             self.run_menu(2)
             self.assertEqual(self.events, [("getMe", None), (GET, OWNER), (GET, ADMIN)])
 
     def test_unknown_delivery_verified_without_repeat(self):
-        self.fail[SET, OWNER, 1] = "applied_then_timeout"
+        self.failures[SET, OWNER, 1] = "applied_then_timeout"
         self.assertIn("private_menu=unknown", self.run_menu(0))
         self.assertEqual(self.events.count((SET, OWNER)), 1)
         self.assertEqual(self.events.count((GET, OWNER)), 2)
@@ -185,14 +185,14 @@ class PrivateMenuTests(unittest.TestCase):
     def test_unconfirmed_first_write_stops_before_second(self):
         for failure in ("ignore", TimeoutError(TOKEN), 503):
             self.events.clear()
-            self.fail[SET, OWNER, 1] = failure
+            self.failures[SET, OWNER, 1] = failure
             self.run_menu(2)
             self.assertEqual(self.events[-2:], [(SET, OWNER), (GET, OWNER)])
             self.assertEqual(self.events.count((SET, OWNER)), 1)
             self.assertNotIn((SET, ADMIN), self.events)
 
     def test_readback_failure_then_new_run_does_not_repeat_applied_write(self):
-        self.fail[GET, OWNER, 2] = TimeoutError(TOKEN)
+        self.failures[GET, OWNER, 2] = TimeoutError(TOKEN)
         self.run_menu(2)
         self.assertNotIn((SET, ADMIN), self.events)
         self.run_menu(0)
@@ -200,7 +200,7 @@ class PrivateMenuTests(unittest.TestCase):
         self.assertEqual(self.events.count((SET, ADMIN)), 1)
 
     def test_second_private_chat_unavailable_after_first_was_set(self):
-        self.fail[SET, ADMIN, 1] = 403
+        self.failures[SET, ADMIN, 1] = 403
         self.assertIn("/start", self.run_menu(2))
         self.assertEqual(self.buttons, {OWNER: TARGET, ADMIN: OTHER})
         self.assertEqual(self.events.count((SET, ADMIN)), 1)

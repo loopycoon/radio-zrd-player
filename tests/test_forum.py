@@ -13,6 +13,7 @@ from tests.test_live_uploads import (AUTHOR, _draft, _error, _review, _role,
 from tests.test_studio import meta, studio  # noqa: F401
 
 FORUM = URL + "/forum"
+CHANNEL = -GROUP - 1_000_000_000_000
 
 
 def test_restricted_config_and_idempotent_airing_queue(studio, mp3, engine):  # noqa: F811
@@ -42,14 +43,14 @@ def test_restricted_config_and_idempotent_airing_queue(studio, mp3, engine):  # 
     _error(api.post(FORUM + "/queue", headers=owner, json={**chosen, "digest": before["digest"]}),
            409, "forum_queue_disabled")
     binding = {"revision": 0, "queue_enabled": True, "bindings": [
-        {"key": "airing:main", "message_link": "https://t.me/c/5856136458/42/600"}
+        {"key": "airing:main", "message_link": f"https://t.me/c/{CHANNEL}/42/600"}
     ]}
     _role(engine, "admin")
     staff = login(api, AUTHOR)
     assert api.post(FORUM + "/preview", headers=staff, json=chosen).status_code == 200
     _error(api.put(FORUM + "/settings", headers=staff, json=binding), 403, "forbidden")
     foreign = {**binding, "bindings": [
-        {"key": "airing:main", "message_link": "https://t.me/c/4363344984/42/600"}
+        {"key": "airing:main", "message_link": f"https://t.me/c/{CHANNEL + 1}/42/600"}
     ]}
     _error(api.put(FORUM + "/settings", headers=owner, json=foreign), 422, "forum_topic_invalid")
     duplicate = {**binding, "bindings": binding["bindings"] * 2}
